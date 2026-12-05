@@ -1,0 +1,68 @@
+# Checks every pull request against the site's regressions that a reviewer
+# cannot see in a diff: a missing file, invalid HTML, and a page that got
+# heavier, slower or less accessible.
+#
+# The repository is public, so these minutes do not count against the
+# organization's Actions quota.
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Links and images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Serves the repository locally and follows every internal link, image
+      # and srcset entry. External links are skipped: a third-party site that
+      # is down for a minute must not turn a pull request red.
+      - run: >-
+          npx --yes linkinator@6 . --recurse
+          --skip '^https?://(?!localhost|127\.0\.0\.1)'
+          --verbosity error
+
+  html:
+    name: HTML validity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Rules in .htmlvalidate.json: html-validate's "standard" preset, which
+      # checks validity (unclosed tags, duplicate ids, bad attributes), not style.
+      - run: npx --yes html-validate@9 $(git ls-files '*.html')
+
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Budgets live in lighthouserc.json. Each page is measured three times on
+      # a simulated mobile connection and the median run is asserted.
+      - run: npx --yes @lhci/cli@0.15 autorun
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14
