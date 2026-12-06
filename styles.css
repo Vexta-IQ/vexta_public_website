@@ -466,6 +466,27 @@ ul {
     @media (prefers-reduced-motion: no-preference) {
         animation: scroll 30s linear infinite;
     }
+
+    /* Without motion the strip can't scroll the hidden logos into view,
+       so every client is shown at once, wrapped and centered. */
+    @media (prefers-reduced-motion: reduce) {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients-carousel-wrapper {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    /* The second set only exists to loop the animation. */
+    .clients-carousel .client-logo[aria-hidden="true"] {
+        display: none;
+    }
 }
 
 .clients-carousel:hover {
