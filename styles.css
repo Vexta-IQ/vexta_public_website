@@ -884,8 +884,28 @@ ul {
 }
 
 @media (min-width: 969px) {
+    /* A little wider than the rest of the page, so four cards fit in the
+       first row without turning into columns of text. */
+    .soluciones .container {
+        max-width: 1360px;
+    }
+
     .modules-groups {
         grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    /* Each group takes two rows of the outer grid, one for its title and
+       one for its cards, and shares them through subgrid: every title in
+       a row lines up, and every card in a row is as tall as the tallest. */
+    .modules-group {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: var(--spacing-4);
+    }
+
+    .modules-group .modules-group-title {
+        margin-bottom: 0;
     }
 
     .modules-group.span-3 { grid-column: span 3; }
