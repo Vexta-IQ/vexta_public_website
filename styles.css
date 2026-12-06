@@ -473,7 +473,7 @@ ul {
         width: auto;
         flex-wrap: wrap;
         justify-content: center;
-        gap: var(--spacing-4);
+        gap: var(--spacing-6) var(--spacing-4);
     }
 }
 
@@ -518,7 +518,10 @@ ul {
     font-size: 0.875rem;
     color: var(--text-secondary);
     white-space: nowrap;
-    transition: all 0.3s ease;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    /* Positioned, so logos always paint in document order: a lifted logo
+       can't paint its shadow over the logo below it. */
+    position: relative;
 
     display: flex;
     align-items: center;
@@ -537,7 +540,10 @@ ul {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.52) 100%);
     border-color: rgba(255, 255, 255, 0.78);
     color: var(--text-primary);
-    transform: translateY(-2px);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-2px);
+    }
 }
 
 /* ============================================
