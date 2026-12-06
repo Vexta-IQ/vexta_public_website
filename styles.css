@@ -1991,3 +1991,33 @@ ul {
         padding: var(--spacing-12) 0;
     }
 }
+
+/* The product tour: the 16:9 cut on wide screens, the 4:5 cut on phones. */
+.product-video-frame {
+    max-width: 960px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #000;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.product-video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.product-video-mobile {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .product-video-desktop {
+        display: none;
+    }
+
+    .product-video-mobile {
+        display: block;
+    }
+}
