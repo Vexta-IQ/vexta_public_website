@@ -5,6 +5,8 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/en/index.html",
+        "http://localhost/reservoir-iq.html",
+        "http://localhost/en/reservoir-iq.html",
         "http://localhost/inspections-iq.html",
         "http://localhost/en/inspections-iq.html"
       ],
