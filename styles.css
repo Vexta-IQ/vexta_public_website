@@ -78,8 +78,11 @@
 }
 
 html {
-    scroll-behavior: smooth;
     font-size: 16px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
@@ -435,8 +438,11 @@ ul {
 .clients-carousel {
     display: flex;
     gap: var(--spacing-8);
-    animation: scroll 30s linear infinite;
     width: max-content;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: scroll 30s linear infinite;
+    }
 }
 
 .clients-carousel:hover {
@@ -959,7 +965,10 @@ ul {
     display: block;
     opacity: 1;
     transform: translateY(0);
-    animation: fadeInUp 0.4s ease forwards;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: fadeInUp 0.4s ease forwards;
+    }
 }
 
 @keyframes fadeInUp {
@@ -1573,6 +1582,44 @@ ul {
     
     .contacto-form {
         padding: var(--spacing-6);
+    }
+}
+
+/* ============================================
+   Reveal on scroll
+   Elements marked data-aos="fade-up" fade and rise as they scroll into
+   view. Native scroll-driven animation: no library, nothing hidden when
+   JavaScript fails, and browsers without support show the content still.
+   data-aos-delay staggers cards that enter together, by scroll distance.
+   ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes reveal-up {
+            from {
+                opacity: 0;
+                translate: 0 30px;
+            }
+        }
+
+        [data-aos="fade-up"] {
+            animation: reveal-up linear both;
+            animation-timeline: view();
+            /* Lengths, not percentages: a block taller than the screen
+               must finish fading in long before its bottom edge arrives. */
+            animation-range: entry 0px entry 160px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="100"] {
+            animation-range: entry 30px entry 190px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="200"] {
+            animation-range: entry 60px entry 220px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="300"] {
+            animation-range: entry 90px entry 250px;
+        }
     }
 }
 
