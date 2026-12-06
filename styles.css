@@ -875,8 +875,9 @@ ul {
     color: var(--text-secondary);
 }
 
-/* Production fills the first row; the two smaller groups share the
-   second, so a group of one card does not leave a row mostly empty. */
+/* Twelve columns on wide screens; each group spans in proportion to its
+   cards, so the first row holds production engineering, operations and
+   reservoir, and the second the two smaller groups. */
 .modules-groups {
     display: grid;
     gap: var(--spacing-12) var(--spacing-6);
@@ -884,12 +885,13 @@ ul {
 
 @media (min-width: 969px) {
     .modules-groups {
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .modules-group:first-child {
-        grid-column: 1 / -1;
-    }
+    .modules-group.span-3 { grid-column: span 3; }
+    .modules-group.span-4 { grid-column: span 4; }
+    .modules-group.span-6 { grid-column: span 6; }
+    .modules-group.span-8 { grid-column: span 8; }
 }
 
 .modules-group-title {
@@ -903,7 +905,7 @@ ul {
 
 .modules-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: var(--spacing-6);
     list-style: none;
     padding: 0;

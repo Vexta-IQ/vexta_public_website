@@ -165,10 +165,10 @@
     <section id="soluciones" class="soluciones">
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Modules</h2>
-            <p class="modules-lead" data-aos="fade-up">Seven modules, contracted separately, running on the same platform. Each operator starts with the problem that costs it most.</p>
+            <p class="modules-lead" data-aos="fade-up">Seven modules, contracted separately, running on the same platform, grouped by the team that uses them. Each operator starts with the problem that costs it most.</p>
             <div class="modules-groups">
-                <div class="modules-group" data-aos="fade-up">
-                    <h3 class="modules-group-title">Production</h3>
+                <div class="modules-group span-3" data-aos="fade-up">
+                    <h3 class="modules-group-title">Production engineering</h3>
                     <ul class="modules-grid" role="list">
                         <li class="module-card" id="modulo-prodeng">
                             <p class="module-name">ProdEng IQ</p>
@@ -179,6 +179,12 @@
                                 <li>Unconventional, with artificial lift</li>
                             </ul>
                         </li>
+                    </ul>
+                </div>
+
+                <div class="modules-group span-6" data-aos="fade-up">
+                    <h3 class="modules-group-title">Operations</h3>
+                    <ul class="modules-grid" role="list">
                         <li class="module-card" id="modulo-operations">
                             <p class="module-name">Operations IQ</p>
                             <h4 class="module-title">Field anomalies before the alarm</h4>
@@ -186,14 +192,6 @@
                             <ul class="module-tags" aria-label="Applies to">
                                 <li>Conventional</li>
                                 <li>Unconventional</li>
-                            </ul>
-                        </li>
-                        <li class="module-card" id="modulo-reservoir">
-                            <p class="module-name">Reservoir IQ</p>
-                            <h4 class="module-title">Waterflooding optimized by layer and pattern</h4>
-                            <p class="module-text">Waterflood diagnosis and injector–producer connectivity, with a prioritized plan of injection actions.</p>
-                            <ul class="module-tags" aria-label="Applies to">
-                                <li>Conventional</li>
                             </ul>
                         </li>
                         <li class="module-card" id="modulo-inspections">
@@ -208,7 +206,21 @@
                     </ul>
                 </div>
 
-                <div class="modules-group" data-aos="fade-up">
+                <div class="modules-group span-3" data-aos="fade-up">
+                    <h3 class="modules-group-title">Reservoir</h3>
+                    <ul class="modules-grid" role="list">
+                        <li class="module-card" id="modulo-reservoir">
+                            <p class="module-name">Reservoir IQ</p>
+                            <h4 class="module-title">Waterflooding optimized by layer and pattern</h4>
+                            <p class="module-text">Waterflood diagnosis and injector–producer connectivity, with a prioritized plan of injection actions.</p>
+                            <ul class="module-tags" aria-label="Applies to">
+                                <li>Conventional</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modules-group span-8" data-aos="fade-up">
                     <h3 class="modules-group-title">Drilling and completions</h3>
                     <ul class="modules-grid" role="list">
                         <li class="module-card" id="modulo-drilling">
@@ -231,7 +243,7 @@
                     </ul>
                 </div>
 
-                <div class="modules-group" data-aos="fade-up">
+                <div class="modules-group span-4" data-aos="fade-up">
                     <h3 class="modules-group-title">Plant</h3>
                     <ul class="modules-grid" role="list">
                         <li class="module-card" id="modulo-maintenance">
@@ -372,8 +384,8 @@
                             <option value="" disabled selected>Module of interest</option>
                             <option value="prodeng">ProdEng IQ</option>
                             <option value="operations">Operations IQ</option>
-                            <option value="reservoir">Reservoir IQ</option>
                             <option value="inspections">Inspections IQ</option>
+                            <option value="reservoir">Reservoir IQ</option>
                             <option value="drilling">Drilling IQ</option>
                             <option value="completions">Completions IQ</option>
                             <option value="maintenance">Predictive maintenance</option>
