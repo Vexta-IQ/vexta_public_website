@@ -1488,9 +1488,20 @@ ul {
     }
 }
 
-/* Hide nav-lang-switch on desktop - only show in mobile hamburger menu */
+/* Language switch: the last item of the nav, at every width. It used to
+   be a second copy positioned against the screen edge, which the nav's
+   last button ran into below ~1300px. */
 .nav-lang-switch {
-    display: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.nav-lang-switch a {
+    color: white;
+    text-decoration: none;
+    margin: 0 4px;
+    font-weight: 600;
 }
 
 @media (max-width: 768px) {
@@ -1517,9 +1528,8 @@ ul {
         visibility: visible;
     }
 
-    /* Show nav-lang-switch inside hamburger menu on mobile */
+    /* Inside the hamburger menu: centered, set off by a rule */
     .nav-lang-switch {
-        display: flex;
         justify-content: center;
         padding-top: var(--spacing-4);
         border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1527,16 +1537,7 @@ ul {
     }
 
     .nav-lang-switch a {
-        color: white;
-        text-decoration: none;
         margin: 0 8px;
-        font-weight: 600;
-        font-size: 14px;
-    }
-
-    /* Hide outside lang-switch on mobile - language switch is now inside hamburger menu */
-    .header > .lang-switch {
-        display: none;
     }
 
     .menu-toggle {
@@ -1706,18 +1707,3 @@ ul {
     }
 }
 
-
-.lang-switch {
-position: absolute;
-top: 50%;
-transform: translateY(-50%);
-right: 20px;
-z-index: 999;
-font-size: 14px;
-}
-.lang-switch a{
-color:white;
-text-decoration:none;
-margin:0 4px;
-font-weight:600;
-}
