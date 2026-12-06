@@ -15,18 +15,14 @@ const translations = {
         emailError: 'Por favor, ingrese un email válido.',
         sendingText: 'Enviando...',
         successMessage: '¡Gracias! Nos pondremos en contacto contigo pronto.',
-        errorMessage: 'Hubo un error al enviar el formulario. Por favor, intenta nuevamente o contáctanos por WhatsApp.',
-        readMoreText: 'Leer más →',
-        backText: '← Volver'
+        errorMessage: 'Hubo un error al enviar el formulario. Por favor, intenta nuevamente o contáctanos por WhatsApp.'
     },
     en: {
         validationError: 'Please, complete all fields.',
         emailError: 'Please, enter a valid email.',
         sendingText: 'Sending...',
         successMessage: 'Thank you! We will contact you soon.',
-        errorMessage: 'There was an error sending the form. Please try again or contact us via WhatsApp.',
-        readMoreText: 'Read more →',
-        backText: '← Back'
+        errorMessage: 'There was an error sending the form. Please try again or contact us via WhatsApp.'
     }
 };
 
@@ -223,28 +219,6 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('scroll', applyBgParallax, { passive: true });
         applyBgParallax(); // Initial position
     }
-
-    // Solution Toggle functionality (Leer más / Volver)
-    const toggleButtons = document.querySelectorAll('.solucion-toggle-btn');
-
-    toggleButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const content = this.closest('.solucion-content');
-            const isExpanded = content.classList.contains('expanded');
-
-            if (isExpanded) {
-                // Collapse: show summary, hide detail
-                content.classList.remove('expanded');
-                this.textContent = t.readMoreText;
-                this.setAttribute('data-action', 'expand');
-            } else {
-                // Expand: hide summary, show detail
-                content.classList.add('expanded');
-                this.textContent = t.backText;
-                this.setAttribute('data-action', 'collapse');
-            }
-        });
-    });
 
     console.log('VEXTA Landing Page loaded successfully');
 });
