@@ -6,7 +6,9 @@
         "http://localhost/index.html",
         "http://localhost/en/index.html",
         "http://localhost/inspections-iq.html",
-        "http://localhost/en/inspections-iq.html"
+        "http://localhost/en/inspections-iq.html",
+        "http://localhost/prodeng-iq.html",
+        "http://localhost/en/prodeng-iq.html"
       ],
       "numberOfRuns": 3,
       "settings": {
