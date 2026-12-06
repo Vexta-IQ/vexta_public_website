@@ -31,13 +31,7 @@ const translations = {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize AOS (Animate On Scroll)
-    AOS.init({
-        duration: 800,
-        easing: 'ease-out-cubic',
-        once: true,
-        offset: 100
-    });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
@@ -72,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 window.scrollTo({
                     top: offsetPosition,
-                    behavior: 'smooth'
+                    behavior: reduceMotion ? 'auto' : 'smooth'
                 });
             }
         });
@@ -216,26 +210,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-    // Performance: Lazy load images (optional enhancement)
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.classList.add('loaded');
-                    observer.unobserve(img);
-                }
-            });
-        });
-
-        document.querySelectorAll('img').forEach(img => {
-            imageObserver.observe(img);
-        });
-    }
-
     // Very subtle parallax effect on background
     const bgParallax = document.getElementById('bgParallax');
-    if (bgParallax) {
+    if (bgParallax && !reduceMotion) {
         function applyBgParallax() {
             const scrolled = window.pageYOffset || document.documentElement.scrollTop;
             // Negative speed so background moves UP when scrolling down

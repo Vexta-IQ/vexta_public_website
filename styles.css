@@ -2,6 +2,26 @@
    VEXTA Landing Page - Stylesheet
    ============================================ */
 
+/* Inter, self-hosted (assets/fonts, SIL OFL 1.1, see OFL.txt there).
+   One variable file per subset covers every weight from 100 to 900. */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/inter-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* CSS Variables */
 :root {
     /* Colors */
@@ -16,7 +36,7 @@
     
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-muted: #8492a8;
     
     --border-color: #334155;
     --border-light: #475569;
@@ -78,15 +98,22 @@
 }
 
 html {
-    scroll-behavior: smooth;
     font-size: 16px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
     font-family: var(--font-family);
+    /* Inter's x-height (1118/2048). While Inter loads, or if it fails, the
+       fallback font is scaled to the same x-height so text doesn't jump. */
+    font-size-adjust: 0.546;
     font-size: var(--font-size-base);
     line-height: 1.6;
     color: var(--text-primary);
+    background-color: var(--bg-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -434,8 +461,32 @@ ul {
 .clients-carousel {
     display: flex;
     gap: var(--spacing-8);
-    animation: scroll 30s linear infinite;
     width: max-content;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: scroll 30s linear infinite;
+    }
+
+    /* Without motion the strip can't scroll the hidden logos into view,
+       so every client is shown at once, wrapped and centered. */
+    @media (prefers-reduced-motion: reduce) {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients-carousel-wrapper {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    /* The second set only exists to loop the animation. */
+    .clients-carousel .client-logo[aria-hidden="true"] {
+        display: none;
+    }
 }
 
 .clients-carousel:hover {
@@ -958,7 +1009,10 @@ ul {
     display: block;
     opacity: 1;
     transform: translateY(0);
-    animation: fadeInUp 0.4s ease forwards;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: fadeInUp 0.4s ease forwards;
+    }
 }
 
 @keyframes fadeInUp {
@@ -976,7 +1030,7 @@ ul {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--accent-primary);
+    color: var(--accent-secondary);
     font-weight: 600;
     font-size: var(--font-size-sm);
     background: none;
@@ -999,7 +1053,7 @@ ul {
 }
 
 .solucion-toggle-btn:hover {
-    color: var(--accent-secondary);
+    color: var(--text-primary);
 }
 
 .solucion-toggle-btn:hover::after {
@@ -1089,14 +1143,14 @@ ul {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--accent-primary);
+    color: var(--accent-secondary);
     font-size: var(--font-size-sm);
     font-weight: 500;
     transition: color var(--transition-base);
 }
 
 .team-link:hover {
-    color: var(--accent-secondary);
+    color: var(--text-primary);
 }
 
 /* ============================================
@@ -1455,9 +1509,20 @@ ul {
     }
 }
 
-/* Hide nav-lang-switch on desktop - only show in mobile hamburger menu */
+/* Language switch: the last item of the nav, at every width. It used to
+   be a second copy positioned against the screen edge, which the nav's
+   last button ran into below ~1300px. */
 .nav-lang-switch {
-    display: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.nav-lang-switch a {
+    color: white;
+    text-decoration: none;
+    margin: 0 4px;
+    font-weight: 600;
 }
 
 @media (max-width: 768px) {
@@ -1484,9 +1549,8 @@ ul {
         visibility: visible;
     }
 
-    /* Show nav-lang-switch inside hamburger menu on mobile */
+    /* Inside the hamburger menu: centered, set off by a rule */
     .nav-lang-switch {
-        display: flex;
         justify-content: center;
         padding-top: var(--spacing-4);
         border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1494,16 +1558,7 @@ ul {
     }
 
     .nav-lang-switch a {
-        color: white;
-        text-decoration: none;
         margin: 0 8px;
-        font-weight: 600;
-        font-size: 14px;
-    }
-
-    /* Hide outside lang-switch on mobile - language switch is now inside hamburger menu */
-    .header > .lang-switch {
-        display: none;
     }
 
     .menu-toggle {
@@ -1576,6 +1631,44 @@ ul {
 }
 
 /* ============================================
+   Reveal on scroll
+   Elements marked data-aos="fade-up" fade and rise as they scroll into
+   view. Native scroll-driven animation: no library, nothing hidden when
+   JavaScript fails, and browsers without support show the content still.
+   data-aos-delay staggers cards that enter together, by scroll distance.
+   ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes reveal-up {
+            from {
+                opacity: 0;
+                translate: 0 30px;
+            }
+        }
+
+        [data-aos="fade-up"] {
+            animation: reveal-up linear both;
+            animation-timeline: view();
+            /* Lengths, not percentages: a block taller than the screen
+               must finish fading in long before its bottom edge arrives. */
+            animation-range: entry 0px entry 160px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="100"] {
+            animation-range: entry 30px entry 190px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="200"] {
+            animation-range: entry 60px entry 220px;
+        }
+
+        [data-aos="fade-up"][data-aos-delay="300"] {
+            animation-range: entry 90px entry 250px;
+        }
+    }
+}
+
+/* ============================================
    Loading & Utility Classes
    ============================================ */
 .sr-only {
@@ -1635,18 +1728,3 @@ ul {
     }
 }
 
-
-.lang-switch {
-position: absolute;
-top: 50%;
-transform: translateY(-50%);
-right: 20px;
-z-index: 999;
-font-size: 14px;
-}
-.lang-switch a{
-color:white;
-text-decoration:none;
-margin:0 4px;
-font-weight:600;
-}
