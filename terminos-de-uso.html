@@ -21,14 +21,12 @@
     <meta property="og:locale" content="es_AR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#0f172a">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,13 +46,14 @@
                 <li><a href="index.html#soluciones" class="nav-link">Módulos</a></li>
                 <li><a href="index.html#nosotros" class="nav-link">Nosotros</a></li>
                 <li><a href="index.html#contacto" class="btn btn-primary">Solicitar Demo</a></li>
+                <li class="nav-lang-switch"><a href="/terminos-de-uso.html">ES</a> | <a href="/en/terminos-de-uso.html">EN</a></li>
             </ul>
             
             <button class="menu-toggle" aria-label="Toggle menu">
                 <span class="hamburger"></span>
             </button>
         </nav>
-    <div class="lang-switch"><a href="/">ES</a> | <a href="/en/">EN</a></div></header>
+    </header>
 
     <!-- Legal Content Section -->
     <section class="legal-section">
@@ -268,7 +267,6 @@
         </div>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
