@@ -234,3 +234,48 @@ function throttle(func, limit) {
         }
     };
 }
+
+
+// Product screenshots open full size in a modal dialog. The buttons and the
+// dialog are created here, so without JavaScript the images simply stay put.
+document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('.product-shot img');
+    if (!images.length || !('showModal' in HTMLDialogElement.prototype)) return;
+
+    const en = getCurrentLanguage() === 'en';
+    const dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.setAttribute('closedby', 'any');
+    dialog.innerHTML = '<form method="dialog"><button class="lightbox-close" aria-label="' +
+        (en ? 'Close' : 'Cerrar') + '"><span aria-hidden="true">×</span></button></form><img alt="">';
+    document.body.append(dialog);
+    const big = dialog.querySelector('img');
+
+    // Safari has no closedby yet: close on a press and release outside the image.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = function(e) {
+            const r = big.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', function(e) { pressedOutside = outside(e) && e.target !== dialog.querySelector('.lightbox-close'); });
+        dialog.addEventListener('pointerup', function(e) { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+    dialog.addEventListener('close', function() { big.removeAttribute('src'); });
+
+    images.forEach(function(img) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'product-zoom';
+        button.setAttribute('aria-label', (en ? 'Enlarge: ' : 'Ampliar: ') + img.alt);
+        img.replaceWith(button);
+        button.append(img);
+        button.addEventListener('click', function() {
+            const sources = (img.getAttribute('srcset') || '').split(',').map(function(s) { return s.trim().split(/\s+/)[0]; }).filter(Boolean);
+            big.src = sources.length ? sources[sources.length - 1] : img.currentSrc || img.src;
+            big.alt = img.alt;
+            dialog.setAttribute('aria-label', img.alt);
+            dialog.showModal();
+        });
+    });
+});
