@@ -16,7 +16,7 @@
     
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-muted: #8492a8;
     
     --border-color: #334155;
     --border-light: #475569;
@@ -87,6 +87,7 @@ body {
     font-size: var(--font-size-base);
     line-height: 1.6;
     color: var(--text-primary);
+    background-color: var(--bg-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -976,7 +977,7 @@ ul {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--accent-primary);
+    color: var(--accent-secondary);
     font-weight: 600;
     font-size: var(--font-size-sm);
     background: none;
@@ -999,7 +1000,7 @@ ul {
 }
 
 .solucion-toggle-btn:hover {
-    color: var(--accent-secondary);
+    color: var(--text-primary);
 }
 
 .solucion-toggle-btn:hover::after {
@@ -1089,14 +1090,14 @@ ul {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    color: var(--accent-primary);
+    color: var(--accent-secondary);
     font-size: var(--font-size-sm);
     font-weight: 500;
     transition: color var(--transition-base);
 }
 
 .team-link:hover {
-    color: var(--accent-secondary);
+    color: var(--text-primary);
 }
 
 /* ============================================
