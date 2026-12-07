@@ -2177,3 +2177,9 @@ ul {
         display: block;
     }
 }
+
+/* Netlify injects a "Powered by Netlify" badge on free-plan projects
+   (/.netlify/scripts/hud). Hidden here; the supported way is a paid plan. */
+#nl-badge-frame {
+    display: none !important;
+}
