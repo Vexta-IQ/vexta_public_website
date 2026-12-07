@@ -327,17 +327,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// A video with data-end stops there: the source has black frames after it.
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('video[data-end]').forEach(function(video) {
-        const end = parseFloat(video.dataset.end);
-        const clamp = function() {
-            if (video.currentTime >= end) {
-                video.pause();
-                video.currentTime = end - 0.05;
-            }
-        };
-        video.addEventListener('timeupdate', clamp);
-        video.addEventListener('seeked', clamp);
-    });
-});
