@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations IQ: field anomalies before the alarm, on your SCADA | VEXTA</title>
+    <meta name="description" content="Operations IQ detects anomalies and operating events in wells, lines and surface facilities from the SCADA or PI you already have: hydrates, restrictions, leaks, liquid loading and instrument failures, before a threshold alarm.">
+    <link rel="canonical" href="https://vexta.lat/en/operations-iq.html">
+    <link rel="alternate" hreflang="es" href="https://vexta.lat/operations-iq.html">
+    <link rel="alternate" hreflang="en" href="https://vexta.lat/en/operations-iq.html">
+    <link rel="alternate" hreflang="x-default" href="https://vexta.lat/operations-iq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vexta">
+    <meta property="og:title" content="Operations IQ: field anomalies before the alarm, on your SCADA | VEXTA">
+    <meta property="og:description" content="Operations IQ detects anomalies and operating events in wells, lines and surface facilities from the SCADA or PI you already have: hydrates, restrictions, leaks, liquid loading and instrument failures, before a threshold alarm.">
+    <meta property="og:url" content="https://vexta.lat/en/operations-iq.html">
+    <meta property="og:image" content="https://vexta.lat/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vexta">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="bg-parallax" id="bgParallax"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <img src="../assets/logo.webp" width="490" height="120" alt="VEXTA" class="logo-img" decoding="async">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#soluciones" class="nav-link">Modules</a></li>
+                <li><a href="index.html#nosotros" class="nav-link">About Us</a></li>
+                <li><a href="index.html#contacto" class="btn btn-primary">Request Demo</a></li>
+                <li class="nav-lang-switch"><a href="/operations-iq.html">ES</a> | <a href="/en/operations-iq.html">EN</a></li>
+            </ul>
+
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container product-hero-grid">
+                <div class="product-hero-text">
+                    <a href="index.html#soluciones" class="product-back"><span aria-hidden="true">←</span> Modules</a>
+                    <p class="product-eyebrow">Field operations · Operations IQ</p>
+                    <h1 class="product-title">Field anomalies before the alarm</h1>
+                    <p class="product-lead">Operations IQ reads the SCADA or PI you already have and learns how each well, line and surface facility behaves. It detects hydrates, restrictions, leaks, liquid loading and instrument failures as they begin, long before a signal crosses its threshold alarm.</p>
+                    <div class="product-actions">
+                        <a href="index.html#contacto" class="btn btn-primary">Request demo <span aria-hidden="true">→</span></a>
+                        <a href="#como-detecta" class="product-link">How it detects</a>
+                    </div>
+                    <ul class="product-tags" aria-label="Applies to">
+                        <li>Conventional</li>
+                        <li>Unconventional</li>
+                    </ul>
+                </div>
+                <figure class="product-figure product-hero-figure">
+                    <div class="product-shot">
+                        <img src="../assets/operations/ops-drift-en.svg" width="960" height="600" alt="Line pressure over three days: the signal leaves its normal range for each hour and Operations IQ alerts, many hours before it crosses the fixed threshold alarm" fetchpriority="high" decoding="async">
+                    </div>
+                    <figcaption>A restriction that builds slowly: the trend leaves the normal range for that hour and Operations IQ alerts long before the pressure crosses the fixed alarm. <span class="product-caption-note">Synthetic data, processed with the same detectors that run on the platform.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section" id="por-que">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Why a threshold alarm comes late</h2>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>It is a fixed number</dt>
+                            <dd>The same alarm applies at noon and at dawn, in summer and in winter. To keep it from ringing all day it is set far away, so it rings when the problem is already there.</dd>
+                        </div>
+                        <div>
+                            <dt>It looks at one signal at a time</dt>
+                            <dd>Many events never take any variable to its alarm: they show in how several move together, or in a signal that starts to oscillate.</dd>
+                        </div>
+                        <div>
+                            <dt>It does not know the facility's state</dt>
+                            <dd>A well opening, a line in a transient or a plant at low load trigger alarms that operators learn to ignore.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="como-detecta">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">How it detects</h2>
+                <p class="product-intro" data-aos="fade-up">Each signal is compared with what that same signal normally does at that hour and in that operating regime, not with a fixed number. Several algorithms run on top of that at once, and a signal is flagged only if the deviation holds over time.</p>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Out of the ordinary for that hour</dt>
+                            <dd>Compares each reading with the median and typical range of the same signal at the same hour over the last weeks. It sees an odd value even when it is far from the alarm.</dd>
+                        </div>
+                        <div>
+                            <dt>Slow drift</dt>
+                            <dd>Follows a smoothed trend that filters out noise and warns when it moves away from normal: a pressure or a temperature creeping off little by little.</dd>
+                        </div>
+                        <div>
+                            <dt>More unstable than usual</dt>
+                            <dd>Measures how much the signal has oscillated in the last hour against the usual. It catches a signal that starts to oscillate while its average stays normal.</dd>
+                        </div>
+                        <div>
+                            <dt>Relationships between variables</dt>
+                            <dd>Multivariate models learn how pressure, temperature and rate move together for each well or line section, and detect decouplings no single signal shows.</dd>
+                        </div>
+                        <div>
+                            <dt>Operating regimes</dt>
+                            <dd>Recognizes whether the facility is stable, shutting in, opening, in a transient or at low load, and judges each signal against the right regime.</dd>
+                        </div>
+                        <div>
+                            <dt>Regime changes</dt>
+                            <dd>Detects the moment behaviour changes for good, even while the value stays within the alarm.</dd>
+                        </div>
+                        <div>
+                            <dt>Instrument validation</dt>
+                            <dd>Separates a process anomaly from a measurement failure: frozen signals, jumps, physically impossible values and data gaps.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="oscilacion">
+            <div class="container product-split" data-aos="fade-up">
+                <div>
+                    <h2 class="product-h2">When the average does not move</h2>
+                    <p class="product-intro">Some events change a signal's shape rather than its value. A well starting to load up with liquid, a control loop hunting or an intermittent restriction make the pressure swing up and down more and more, while the average stays where it was.</p>
+                    <p class="product-intro">A threshold alarm does not see it until the swing reaches its limit. Operations IQ compares the spread over the last hour with the usual spread for that hour and alerts when it stays above.</p>
+                </div>
+                <figure class="product-figure">
+                    <div class="product-shot">
+                        <img src="../assets/operations/ops-volatility-en.svg" width="960" height="600" alt="Two panels: above, a well&#x27;s wellhead pressure starts to oscillate without changing its average; below, volatility rises, crosses its threshold and Operations IQ alerts" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>The pressure starts to oscillate around the same average; volatility crosses its threshold and the alert fires.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section" id="fisica">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Process physics, plus the data</h2>
+                <p class="product-intro">The models are hybrid. Physics defines what to expect: the hydrate formation curve, the mass balance of each line section, the pressure drop between two points of a line. The data learns how each facility actually behaves under its current conditions.</p>
+                <p class="product-intro">On top of the raw signals it builds indicators that tell a problem from a mere change in load: ΔP by section, hydraulic residuals, rates estimated with soft sensors, and inlet-outlet balances.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="eventos">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Events it detects</h2>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Hydrate formation</dt>
+                            <dd>A progressive rise in ΔP across the line or choke, with pressure and temperature inside the formation zone. A risk alert before the line plugs, and tracking of inhibitor injection.</dd>
+                        </div>
+                        <div>
+                            <dt>Eroded orifices in choke boxes</dt>
+                            <dd>A change in the relationship between ΔP and rate against neighbouring wells or meters. It finds the actual orifice when it eroded, was moved without being recorded or no longer has its original diameter.</dd>
+                        </div>
+                        <div>
+                            <dt>Well loading up with liquid</dt>
+                            <dd>Falling gas rate, more oscillation in wellhead pressure and in the casing-tubing differential, and irregular cycles.</dd>
+                        </div>
+                        <div>
+                            <dt>Line losses or leaks</dt>
+                            <dd>An imbalance between inlet and outlet, an abnormal pressure drop in a section and a change in the hydraulic profile, with an approximate location from the gradient.</dd>
+                        </div>
+                        <div>
+                            <dt>Blockages and restrictions</dt>
+                            <dd>Rising ΔP with steady or falling rate.</dd>
+                        </div>
+                        <div>
+                            <dt>Instrument or communication failures</dt>
+                            <dd>Frozen signals, jumps, physically impossible values and data gaps, so they are not mistaken for a process problem.</dd>
+                        </div>
+                        <div>
+                            <dt>Operating deviations</dt>
+                            <dd>Wells away from their usual operating point, and changes that were never recorded.</dd>
+                        </div>
+                    </dl>
+                    <p class="product-note">The list and its priority are set with each operator, according to the events that weigh most on its production, safety and field rounds.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="alertas">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Alerts, not signals</h2>
+                <p class="product-intro">Operators stop watching hundreds of signals. They get a tray of prioritized alerts, each with what was detected, why and what to check, and a health status per facility.</p>
+                <p class="product-intro">There is one open alert per facility: signals that trip later join it, and it closes on its own when everything is back to normal. If data stops arriving, the alert does not close; it waits.</p>
+                <p class="product-intro">Each alert is confirmed or dismissed, and that answer tunes the models. Thresholds are calibrated by facility type and by signal.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="integracion">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">On the SCADA you already have</h2>
+                <p class="product-intro">Operations IQ connects to the historian read-only and never touches the control system. The preferred route is PI Web API; it also works with OPC UA or scheduled exports.</p>
+                <p class="product-intro">The connection goes out from the DMZ to the cloud, with no inbound ports opened on the control network, in line with ISA/IEC 62443 good practice. The platform runs in the browser.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="alcance">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Where it applies</h2>
+                <p class="product-intro">Wells, flowlines, manifolds, heaters, batteries, plants and water injection plants, in conventional and unconventional fields. It starts with the events that cost each operation most, and more facilities are added on the same platform.</p>
+            </div>
+        </section>
+
+        <section class="product-section product-cta">
+            <div class="container product-narrow" data-aos="fade-up">
+                <h2 class="product-h2">Let's talk</h2>
+                <p class="product-intro">In a meeting we show you the alerts on a real facility and how it would connect to your PI or SCADA.</p>
+                <a href="index.html#contacto" class="btn btn-primary">Request demo <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../assets/logo.webp" width="490" height="120" alt="VEXTA" class="footer-logo" loading="lazy" decoding="async">
+                </div>
+
+                <div class="footer-links">
+                    <a href="terminos-de-uso.html" class="footer-link">Terms of Use</a>
+                    <span class="footer-separator">|</span>
+                    <a href="politica-de-privacidad.html" class="footer-link">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

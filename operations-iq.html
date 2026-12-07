@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations IQ: anomalías de campo antes que la alarma, sobre tu SCADA | VEXTA</title>
+    <meta name="description" content="Operations IQ detecta anomalías y eventos operativos en pozos, líneas e instalaciones de superficie a partir del SCADA o el PI que ya tenés: hidratos, restricciones, pérdidas, carga líquida y fallas de instrumentos, antes que una alarma por umbral.">
+    <link rel="canonical" href="https://vexta.lat/operations-iq.html">
+    <link rel="alternate" hreflang="es" href="https://vexta.lat/operations-iq.html">
+    <link rel="alternate" hreflang="en" href="https://vexta.lat/en/operations-iq.html">
+    <link rel="alternate" hreflang="x-default" href="https://vexta.lat/operations-iq.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vexta">
+    <meta property="og:title" content="Operations IQ: anomalías de campo antes que la alarma, sobre tu SCADA | VEXTA">
+    <meta property="og:description" content="Operations IQ detecta anomalías y eventos operativos en pozos, líneas e instalaciones de superficie a partir del SCADA o el PI que ya tenés: hidratos, restricciones, pérdidas, carga líquida y fallas de instrumentos, antes que una alarma por umbral.">
+    <meta property="og:url" content="https://vexta.lat/operations-iq.html">
+    <meta property="og:image" content="https://vexta.lat/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vexta">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-parallax" id="bgParallax"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" width="490" height="120" alt="VEXTA" class="logo-img" decoding="async">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html#soluciones" class="nav-link">Módulos</a></li>
+                <li><a href="index.html#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="index.html#contacto" class="btn btn-primary">Solicitar Demo</a></li>
+                <li class="nav-lang-switch"><a href="/operations-iq.html">ES</a> | <a href="/en/operations-iq.html">EN</a></li>
+            </ul>
+
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container product-hero-grid">
+                <div class="product-hero-text">
+                    <a href="index.html#soluciones" class="product-back"><span aria-hidden="true">←</span> Módulos</a>
+                    <p class="product-eyebrow">Operaciones de campo · Operations IQ</p>
+                    <h1 class="product-title">Anomalías de campo antes que la alarma</h1>
+                    <p class="product-lead">Operations IQ lee el SCADA o el PI que ya tenés y aprende cómo se comporta cada pozo, línea e instalación de superficie. Detecta hidratos, restricciones, pérdidas, carga líquida y fallas de instrumentos cuando recién empiezan, mucho antes de que una señal cruce su alarma por umbral.</p>
+                    <div class="product-actions">
+                        <a href="index.html#contacto" class="btn btn-primary">Solicitar demo <span aria-hidden="true">→</span></a>
+                        <a href="#como-detecta" class="product-link">Cómo detecta</a>
+                    </div>
+                    <ul class="product-tags" aria-label="Aplica en">
+                        <li>Convencional</li>
+                        <li>No convencional</li>
+                    </ul>
+                </div>
+                <figure class="product-figure product-hero-figure">
+                    <div class="product-shot">
+                        <img src="assets/operations/ops-drift-es.svg" width="960" height="600" alt="Gráfico de presión de línea durante tres días: la señal se aleja de su rango normal para cada hora y Operations IQ alerta, muchas horas antes de que cruce la alarma por umbral fijo" fetchpriority="high" decoding="async">
+                    </div>
+                    <figcaption>Una restricción que crece de a poco: la tendencia sale del rango normal para esa hora y Operations IQ alerta mucho antes de que la presión cruce la alarma fija. <span class="product-caption-note">Datos sintéticos, procesados con los mismos detectores que corren en la plataforma.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section" id="por-que">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Por qué la alarma por umbral llega tarde</h2>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Es un número fijo</dt>
+                            <dd>La misma alarma vale para el mediodía y para la madrugada, en verano y en invierno. Para no sonar todo el día se pone lejos, y entonces suena cuando el problema ya está.</dd>
+                        </div>
+                        <div>
+                            <dt>Mira una señal por vez</dt>
+                            <dd>Muchos eventos no llevan ninguna variable a su alarma: se ven en cómo se mueven varias juntas, o en que una señal empieza a oscilar.</dd>
+                        </div>
+                        <div>
+                            <dt>No sabe en qué estado está la instalación</dt>
+                            <dd>Un pozo que abre, una línea en transitorio o una planta a baja carga disparan alarmas que el operador aprende a ignorar.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="como-detecta">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Cómo detecta</h2>
+                <p class="product-intro" data-aos="fade-up">Cada señal se compara contra lo que esa misma señal hace normalmente a esa hora y en ese régimen de operación, no contra un número fijo. Sobre eso corren varios algoritmos a la vez, y una señal se marca solo si el desvío se sostiene en el tiempo.</p>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Fuera de lo normal para esa hora</dt>
+                            <dd>Compara cada lectura con la mediana y el rango típico de la misma señal a la misma hora en las últimas semanas. Ve un valor raro aunque esté lejos de la alarma.</dd>
+                        </div>
+                        <div>
+                            <dt>Deriva lenta</dt>
+                            <dd>Sigue una tendencia suavizada que filtra el ruido y avisa cuando se aleja de lo normal: una presión o una temperatura que se va corriendo de a poco.</dd>
+                        </div>
+                        <div>
+                            <dt>Más inestable que de costumbre</dt>
+                            <dd>Mide cuánto oscila la señal en la última hora contra lo habitual. Detecta una señal que empieza a oscilar aunque su promedio siga normal.</dd>
+                        </div>
+                        <div>
+                            <dt>Relaciones entre variables</dt>
+                            <dd>Modelos multivariables aprenden cómo se mueven juntas la presión, la temperatura y el caudal de cada pozo o tramo, y detectan desacoples que ninguna señal sola muestra.</dd>
+                        </div>
+                        <div>
+                            <dt>Regímenes operativos</dt>
+                            <dd>Reconoce si la instalación está estable, cerrando, abriendo, en transitorio o a baja carga, y evalúa cada señal contra el régimen correcto.</dd>
+                        </div>
+                        <div>
+                            <dt>Cambios de régimen</dt>
+                            <dd>Detecta el momento en que el comportamiento cambia de forma sostenida, aunque el valor siga dentro de la alarma.</dd>
+                        </div>
+                        <div>
+                            <dt>Validación de instrumentos</dt>
+                            <dd>Separa una anomalía de proceso de una falla de medición: señales congeladas, saltos, valores fuera de rango físico y huecos de datos.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="oscilacion">
+            <div class="container product-split" data-aos="fade-up">
+                <div>
+                    <h2 class="product-h2">Cuando el promedio no se mueve</h2>
+                    <p class="product-intro">Hay eventos que no cambian el valor de una señal sino su forma. Un pozo que empieza a cargarse de líquido, un control que oscila o una restricción intermitente hacen que la presión suba y baje cada vez más, mientras el promedio sigue en su lugar.</p>
+                    <p class="product-intro">Una alarma por umbral no lo ve hasta que la oscilación llega a su límite. Operations IQ compara la dispersión de la última hora con la habitual para esa hora y alerta cuando se sostiene por encima.</p>
+                </div>
+                <figure class="product-figure">
+                    <div class="product-shot">
+                        <img src="assets/operations/ops-volatility-es.svg" width="960" height="600" alt="Dos paneles: arriba, la presión de boca de un pozo empieza a oscilar sin cambiar su promedio; abajo, la volatilidad sube, cruza su umbral y Operations IQ alerta" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>La presión empieza a oscilar alrededor del mismo promedio; la volatilidad cruza su umbral y salta la alerta.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="product-section" id="fisica">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">La física del proceso, más los datos</h2>
+                <p class="product-intro">Los modelos son híbridos. La física define qué es esperable: la curva de formación de hidratos, el balance de masa de cada tramo, la pérdida de carga entre dos puntos de la línea. Los datos aprenden cómo se comporta realmente cada instalación en sus condiciones actuales.</p>
+                <p class="product-intro">Sobre las señales directas se construyen indicadores que separan un problema de un simple cambio de carga: ΔP por tramo, residuos hidráulicos, caudales estimados con soft-sensors y balances de entrada y salida.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="eventos">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Qué eventos detecta</h2>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Formación de hidratos</dt>
+                            <dd>Aumento progresivo de ΔP en la línea o el choke, con la presión y la temperatura dentro de la zona de formación. Alerta de riesgo antes del taponamiento y seguimiento de la inyección de inhibidor.</dd>
+                        </div>
+                        <div>
+                            <dt>Barrida de orificios en CPO</dt>
+                            <dd>Cambio en la relación entre ΔP y caudal frente a pozos o mediciones vecinas. Detecta el orificio real cuando se barrió, se movió sin documentar o ya no tiene su diámetro original.</dd>
+                        </div>
+                        <div>
+                            <dt>Ahogue de pozo por carga líquida</dt>
+                            <dd>Caída del caudal de gas, más oscilación en la presión de boca y en el diferencial entre casing y tubing, y ciclos irregulares.</dd>
+                        </div>
+                        <div>
+                            <dt>Pérdidas o fugas en líneas</dt>
+                            <dd>Desbalance entre entrada y salida, caída anómala de presión en un tramo y cambio en el perfil hidráulico, con una ubicación aproximada por gradiente.</dd>
+                        </div>
+                        <div>
+                            <dt>Obstrucciones y restricciones</dt>
+                            <dd>ΔP creciente con caudal estable o en baja.</dd>
+                        </div>
+                        <div>
+                            <dt>Fallas de instrumentos o comunicación</dt>
+                            <dd>Señales congeladas, saltos, valores fuera de rango físico y huecos de datos, para que no se confundan con un problema de proceso.</dd>
+                        </div>
+                        <div>
+                            <dt>Desvíos operativos</dt>
+                            <dd>Pozos fuera de su punto de operación habitual y cambios que no quedaron documentados.</dd>
+                        </div>
+                    </dl>
+                    <p class="product-note">La lista y el orden de prioridad se ajustan con cada operador según los eventos que más impactan en su producción, su seguridad y sus horas de recorrida.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="alertas">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Alertas, no señales</h2>
+                <p class="product-intro">El operador deja de vigilar cientos de señales. Recibe una bandeja de alertas priorizadas, cada una con qué se detectó, por qué y qué revisar, y un estado de salud por instalación.</p>
+                <p class="product-intro">Hay una sola alerta abierta por instalación: las señales que se disparan después se suman a ella, y se cierra sola cuando todo vuelve a la normalidad. Si se cortan los datos, la alerta no se cierra; queda en espera.</p>
+                <p class="product-intro">Cada alerta se confirma o se descarta, y esa respuesta ajusta los modelos. Los umbrales se calibran por tipo de instalación y por señal.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="integracion">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Sobre el SCADA que ya tenés</h2>
+                <p class="product-intro">Operations IQ se conecta al historiador en modo solo lectura y no toca el sistema de control. La vía preferida es PI Web API; también trabaja con OPC UA o con exportaciones programadas.</p>
+                <p class="product-intro">La conexión sale desde la DMZ hacia la nube, sin abrir puertos entrantes en la red de control, alineada con las buenas prácticas de ISA/IEC 62443. La plataforma se usa desde el navegador.</p>
+            </div>
+        </section>
+
+        <section class="product-section" id="alcance">
+            <div class="container" data-aos="fade-up">
+                <h2 class="product-h2">Dónde se aplica</h2>
+                <p class="product-intro">Pozos, líneas de conducción, colectores, calentadores, baterías, plantas y PIAs, en yacimientos convencionales y no convencionales. Se empieza por los eventos que más le cuestan a cada operación y se suman más instalaciones sobre la misma plataforma.</p>
+            </div>
+        </section>
+
+        <section class="product-section product-cta">
+            <div class="container product-narrow" data-aos="fade-up">
+                <h2 class="product-h2">Conozcámonos</h2>
+                <p class="product-intro">En una reunión te mostramos las alertas sobre una instalación real y cómo se conectaría a tu PI o a tu SCADA.</p>
+                <a href="index.html#contacto" class="btn btn-primary">Solicitar demo <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/logo.webp" width="490" height="120" alt="VEXTA" class="footer-logo" loading="lazy" decoding="async">
+                </div>
+
+                <div class="footer-links">
+                    <a href="terminos-de-uso.html" class="footer-link">Términos de Uso</a>
+                    <span class="footer-separator">|</span>
+                    <a href="politica-de-privacidad.html" class="footer-link">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
