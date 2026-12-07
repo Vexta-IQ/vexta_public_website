@@ -1906,6 +1906,112 @@ ul {
     grid-column: 1 / -1;
 }
 
+/* Findings carousel (Inspections IQ) */
+.findings {
+    margin-top: var(--spacing-10);
+}
+
+.findings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+}
+
+.findings-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.findings-controls {
+    display: flex;
+    gap: var(--spacing-2);
+}
+
+.findings-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.findings-btn:hover {
+    border-color: var(--accent-secondary);
+    background: rgba(6, 182, 212, 0.10);
+}
+
+.findings-btn:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+}
+
+.findings-track {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--spacing-4);
+    display: flex;
+    gap: var(--spacing-5);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    position: relative;
+}
+
+.findings-track:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 4px;
+    border-radius: 14px;
+}
+
+.findings-track > li {
+    flex: none;
+    scroll-snap-align: start;
+}
+
+.findings-track .product-figure {
+    display: flex;
+    flex-direction: column;
+}
+
+.findings-track .product-shot {
+    box-shadow: none;
+}
+
+.findings-track .product-shot img {
+    width: auto;
+    height: 300px;
+}
+
+.findings-track figcaption {
+    width: 0;
+    min-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .findings-track .product-shot img {
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .findings-track {
+        scroll-behavior: auto;
+    }
+}
+
 .product-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

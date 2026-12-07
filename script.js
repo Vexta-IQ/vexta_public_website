@@ -279,3 +279,51 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Findings carousel: advances on its own, pauses on hover, focus, an open lightbox,
+// when off screen or when the visitor pauses it. Under reduced motion it jumps without
+// the smooth scroll (see styles.css) and waits longer between slides.
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.findings').forEach(function(root) {
+        const track = root.querySelector('.findings-track');
+        const items = Array.from(track.children);
+        const toggle = root.querySelector('[data-findings="toggle"]');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let stopped = false;
+        let hovered = false, focused = false, visible = false;
+
+        const current = function() {
+            const x = track.scrollLeft + 4;
+            let i = 0;
+            items.forEach(function(li, k) { if (li.offsetLeft <= x) i = k; });
+            return i;
+        };
+        const atEnd = function() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+        const go = function(step) {
+            let i = current() + step;
+            if (step > 0 && atEnd()) i = 0;
+            if (i < 0) i = items.length - 1;
+            track.scrollTo({ left: items[Math.min(i, items.length - 1)].offsetLeft });
+        };
+        const label = function() {
+            toggle.setAttribute('aria-label', stopped ? toggle.dataset.labelPlay : toggle.dataset.labelPause);
+            toggle.firstElementChild.textContent = stopped ? '▶' : '❚❚';
+        };
+
+        root.querySelector('[data-findings="prev"]').addEventListener('click', function() { go(-1); });
+        root.querySelector('[data-findings="next"]').addEventListener('click', function() { go(1); });
+        toggle.addEventListener('click', function() { stopped = !stopped; label(); });
+        root.addEventListener('pointerenter', function() { hovered = true; });
+        root.addEventListener('pointerleave', function() { hovered = false; });
+        root.addEventListener('focusin', function() { focused = true; });
+        root.addEventListener('focusout', function(e) { if (!root.contains(e.relatedTarget)) focused = false; });
+        new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
+        label();
+
+        setInterval(function() {
+            if (stopped || hovered || focused || !visible || document.hidden || document.querySelector('dialog[open]')) return;
+            go(1);
+        }, reduce.matches ? 6000 : 4000);
+    });
+});
+
