@@ -262,6 +262,9 @@ document.addEventListener('DOMContentLoaded', function() {
         dialog.addEventListener('pointerup', function(e) { if (pressedOutside && outside(e)) dialog.close(); });
     }
     dialog.addEventListener('close', function() { big.removeAttribute('src'); });
+    // Turned sideways on a phone, the dialog fills the screen, so light dismiss
+    // never sees a press outside it: a tap on its empty area closes it instead.
+    dialog.addEventListener('click', function(e) { if (e.target === dialog) dialog.close(); });
 
     images.forEach(function(img) {
         const button = document.createElement('button');
@@ -274,6 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const sources = (img.getAttribute('srcset') || '').split(',').map(function(s) { return s.trim().split(/\s+/)[0]; }).filter(Boolean);
             big.src = sources.length ? sources[sources.length - 1] : img.currentSrc || img.src;
             big.alt = img.alt;
+            dialog.classList.toggle('is-landscape', Number(img.getAttribute('width')) > Number(img.getAttribute('height')));
             dialog.setAttribute('aria-label', img.alt);
             dialog.showModal();
         });

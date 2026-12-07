@@ -2053,6 +2053,8 @@ ul {
 }
 
 .lightbox {
+    /* the global reset zeroes margins; a modal dialog centres itself with auto */
+    margin: auto;
     padding: 0;
     border: 0;
     background: transparent;
@@ -2099,6 +2101,34 @@ ul {
 .lightbox-close:focus-visible {
     outline: 2px solid var(--accent-secondary);
     outline-offset: 2px;
+}
+
+/* A landscape screenshot on a phone held upright is turned sideways, so it
+   uses the long side of the screen; pinch-zoom still works on it. Turning
+   the phone itself drops this and shows the image as is. */
+@media (orientation: portrait) and (max-width: 768px) {
+    .lightbox.is-landscape {
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+    }
+
+    .lightbox.is-landscape img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 94dvh;
+        height: 92vw;
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 0;
+        box-shadow: none;
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
 }
 
 @media (max-width: 968px) {
