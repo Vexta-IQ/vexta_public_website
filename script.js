@@ -234,3 +234,96 @@ function throttle(func, limit) {
         }
     };
 }
+
+
+// Product screenshots open full size in a modal dialog. The buttons and the
+// dialog are created here, so without JavaScript the images simply stay put.
+document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('.product-shot img');
+    if (!images.length || !('showModal' in HTMLDialogElement.prototype)) return;
+
+    const en = getCurrentLanguage() === 'en';
+    const dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.setAttribute('closedby', 'any');
+    dialog.innerHTML = '<form method="dialog"><button class="lightbox-close" aria-label="' +
+        (en ? 'Close' : 'Cerrar') + '"><span aria-hidden="true">×</span></button></form><img alt="">';
+    document.body.append(dialog);
+    const big = dialog.querySelector('img');
+
+    // Safari has no closedby yet: close on a press and release outside the image.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = function(e) {
+            const r = big.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', function(e) { pressedOutside = outside(e) && e.target !== dialog.querySelector('.lightbox-close'); });
+        dialog.addEventListener('pointerup', function(e) { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+    dialog.addEventListener('close', function() { big.removeAttribute('src'); });
+
+    images.forEach(function(img) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'product-zoom';
+        button.setAttribute('aria-label', (en ? 'Enlarge: ' : 'Ampliar: ') + img.alt);
+        img.replaceWith(button);
+        button.append(img);
+        button.addEventListener('click', function() {
+            const sources = (img.getAttribute('srcset') || '').split(',').map(function(s) { return s.trim().split(/\s+/)[0]; }).filter(Boolean);
+            big.src = sources.length ? sources[sources.length - 1] : img.currentSrc || img.src;
+            big.alt = img.alt;
+            dialog.setAttribute('aria-label', img.alt);
+            dialog.showModal();
+        });
+    });
+});
+
+// Findings carousel: advances on its own, pauses on hover, focus, an open lightbox,
+// when off screen or when the visitor pauses it. Under reduced motion it jumps without
+// the smooth scroll (see styles.css) and waits longer between slides.
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.findings').forEach(function(root) {
+        const track = root.querySelector('.findings-track');
+        const items = Array.from(track.children);
+        const toggle = root.querySelector('[data-findings="toggle"]');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let stopped = false;
+        let hovered = false, focused = false, visible = false;
+
+        const current = function() {
+            const x = track.scrollLeft + 4;
+            let i = 0;
+            items.forEach(function(li, k) { if (li.offsetLeft <= x) i = k; });
+            return i;
+        };
+        const atEnd = function() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+        const go = function(step) {
+            let i = current() + step;
+            if (step > 0 && atEnd()) i = 0;
+            if (i < 0) i = items.length - 1;
+            track.scrollTo({ left: items[Math.min(i, items.length - 1)].offsetLeft });
+        };
+        const label = function() {
+            toggle.setAttribute('aria-label', stopped ? toggle.dataset.labelPlay : toggle.dataset.labelPause);
+            toggle.firstElementChild.textContent = stopped ? '▶' : '❚❚';
+        };
+
+        root.querySelector('[data-findings="prev"]').addEventListener('click', function() { go(-1); });
+        root.querySelector('[data-findings="next"]').addEventListener('click', function() { go(1); });
+        toggle.addEventListener('click', function() { stopped = !stopped; label(); });
+        root.addEventListener('pointerenter', function() { hovered = true; });
+        root.addEventListener('pointerleave', function() { hovered = false; });
+        root.addEventListener('focusin', function() { focused = true; });
+        root.addEventListener('focusout', function(e) { if (!root.contains(e.relatedTarget)) focused = false; });
+        new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
+        label();
+
+        setInterval(function() {
+            if (stopped || hovered || focused || !visible || document.hidden || document.querySelector('dialog[open]')) return;
+            go(1);
+        }, reduce.matches ? 6000 : 4000);
+    });
+});
+
