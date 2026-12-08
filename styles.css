@@ -2085,6 +2085,8 @@ ul {
 
 .lightbox-close {
     position: fixed;
+    /* above the image: a large or turned image would otherwise cover it and swallow the tap */
+    z-index: 1;
     top: 16px;
     right: 16px;
     width: 44px;
@@ -2128,6 +2130,14 @@ ul {
         border-radius: 0;
         box-shadow: none;
         transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    /* The visitor turns the phone to read the turned image, and the screen's
+       bottom-right corner becomes their top-right: the close button goes there. */
+    .lightbox.is-landscape .lightbox-close {
+        top: auto;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        transform: rotate(90deg);
     }
 }
 
