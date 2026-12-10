@@ -17,7 +17,7 @@
     'use strict';
 
     var CONFIG = {
-        ga4: '',                    // GA4 Measurement ID, G-XXXXXXXXXX
+        ga4: 'G-MG84KWXZ7E',        // GA4 Measurement ID
         linkedin: '',               // LinkedIn Insight Tag partner id
         linkedinLeadConversion: '', // LinkedIn conversion id for a sent contact form
         clarity: '',                // Microsoft Clarity project id
