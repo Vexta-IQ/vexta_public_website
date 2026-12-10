@@ -1941,7 +1941,7 @@ ul {
 }
 
 /* Stacked: the arrow points down between cards. */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
     .flow-steps {
         grid-template-columns: 1fr;
         gap: var(--spacing-10);
@@ -1953,9 +1953,22 @@ ul {
     }
 }
 
+/* Two by two in between: an arrow under a card would point at the wrong
+   neighbour, so the link labels hide; every card's text names its link. */
+@media (min-width: 769px) and (max-width: 1199px) {
+    .flow-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-6);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        display: none;
+    }
+}
+
 /* Side by side: the label sits in the gap between cards, with a larger
    arrow under it. */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
     .flow-steps {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: var(--spacing-16);
