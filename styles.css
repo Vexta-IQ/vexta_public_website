@@ -1888,6 +1888,96 @@ ul {
     margin: 0;
 }
 
+/* Inspections IQ architecture: the steps read as a pipeline, with the link
+   between two stages (data-link) on the arrow that joins them. The label
+   is decoration; each step's text already names the link. */
+.flow-steps {
+    margin-top: var(--spacing-8);
+}
+
+.flow-steps .product-step {
+    position: relative;
+}
+
+.flow-gear {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--accent-secondary) !important;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: var(--spacing-3) !important;
+}
+
+.flow-steps .product-step[data-link]::after {
+    content: attr(data-link) "  →";
+    white-space: pre;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 0);
+    margin-top: calc(var(--spacing-6) / 2 - 0.75em);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    background: var(--bg-primary);
+    padding: 0 var(--spacing-2);
+    line-height: 1.5;
+}
+
+/* Stacked: the arrow points down between cards. */
+@media (max-width: 1023px) {
+    .flow-steps {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-10);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        content: attr(data-link) "  ↓";
+        margin-top: calc(var(--spacing-10) / 2 - 0.75em);
+    }
+}
+
+/* Side by side: the label sits in the gap between cards, with a larger
+   arrow under it. */
+@media (min-width: 1024px) {
+    .flow-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--spacing-16);
+    }
+
+    .flow-steps .product-step[data-link]::after,
+    .flow-steps .product-step[data-link]::before {
+        position: absolute;
+        left: 100%;
+        width: var(--spacing-16);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background: none;
+        color: var(--accent-secondary);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        content: attr(data-link);
+        top: 50%;
+        transform: translateY(-130%);
+        font-size: 0.6875rem;
+        letter-spacing: 0.06em;
+    }
+
+    .flow-steps .product-step[data-link]::before {
+        content: "→";
+        top: 50%;
+        transform: translateY(-35%);
+        font-size: var(--font-size-2xl);
+        line-height: 1;
+    }
+}
+
 .product-detect-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
