@@ -1911,11 +1911,6 @@ ul {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* A screen, not a photo: show its top-left corner, where the content is. */
-.flow-img-ui {
-    object-position: left top;
-}
-
 .flow-gear {
     display: inline-block;
     font-size: var(--font-size-sm);
