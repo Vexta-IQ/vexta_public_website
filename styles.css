@@ -435,10 +435,13 @@ ul {
 }
 
 /* Product screenshot under the hero call to action */
-.hero-shot {
+/* Two classes: .product-figure, later in this file, resets the margin. */
+.product-figure.hero-shot {
     width: 100%;
     max-width: 960px;
-    margin-top: var(--spacing-12);
+    /* Clear of the call to action, so the button reads as the end of the
+       pitch and the screenshot as what comes next. */
+    margin-top: clamp(var(--spacing-12), 7vw, var(--spacing-24));
 }
 
 .hero-shot figcaption {
