@@ -445,6 +445,40 @@ ul {
     transform: translateX(4px);
 }
 
+/* From 769px up the header shows "Solicitar Demo" next to the menu, so the
+   hero would repeat it. Below that the header link hides in the hamburger
+   menu and the hero button is the only one in sight. Keep this breakpoint
+   in step with the one that shows .menu-toggle. */
+@media (min-width: 769px) {
+    .hero-cta {
+        display: none;
+    }
+}
+
+/* Product screenshot under the hero call to action */
+/* Two classes: .product-figure, later in this file, resets the margin. */
+.product-figure.hero-shot {
+    width: 100%;
+    max-width: 960px;
+    /* Clear of the call to action, so the button reads as the end of the
+       pitch and the screenshot as what comes next. */
+    margin-top: clamp(var(--spacing-12), 7vw, var(--spacing-24));
+}
+
+.hero-shot figcaption {
+    text-align: center;
+}
+
+.hero-shot figcaption a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hero-shot figcaption a:hover {
+    text-decoration: underline;
+}
+
 /* Clients Carousel */
 .clients-section {
     margin-top: var(--spacing-12);
