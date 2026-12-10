@@ -1940,6 +1940,99 @@ ul {
     margin: 0;
 }
 
+/* Inspections IQ architecture: the steps read as a pipeline, with an arrow
+   pointing at the next one. Stacked on phones, the arrow also carries the
+   link (data-link); side by side, only the arrow, so the cards keep their
+   width. Decoration either way: each step's text already names the link. */
+.flow-steps {
+    margin-top: var(--spacing-8);
+}
+
+.flow-steps .product-step {
+    position: relative;
+}
+
+.flow-img {
+    display: block;
+    width: calc(100% + 2 * var(--spacing-6));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 20 / 19;
+    object-fit: cover;
+    margin: calc(-1 * var(--spacing-6)) calc(-1 * var(--spacing-6)) var(--spacing-5);
+    border-radius: 20px 20px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.flow-gear {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--accent-secondary) !important;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: var(--spacing-3) !important;
+}
+
+.flow-steps .product-step[data-link]::after {
+    position: absolute;
+    color: var(--accent-secondary);
+    font-size: var(--font-size-2xl);
+    line-height: 1;
+    text-align: center;
+}
+
+/* Stacked: the arrow points down, centred in the gap under each card. */
+@media (max-width: 768px) {
+    .flow-steps {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-10);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        content: attr(data-link) "  ↓";
+        white-space: pre;
+        left: 50%;
+        top: 100%;
+        transform: translate(-50%, calc(var(--spacing-10) / 2 - 50%));
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+}
+
+/* Two by two: an arrow under a card would point at the wrong neighbour,
+   so there are none. */
+@media (min-width: 769px) and (max-width: 1199px) {
+    .flow-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-6);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        display: none;
+    }
+}
+
+/* Side by side: the arrow sits centred in the gap to the right. */
+@media (min-width: 1200px) {
+    .flow-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--spacing-8);
+    }
+
+    .flow-steps .product-step[data-link]::after {
+        content: "→";
+        font-size: var(--font-size-4xl);
+        left: 100%;
+        top: 50%;
+        width: var(--spacing-8);
+        transform: translateY(-50%);
+    }
+}
+
 .product-detect-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
