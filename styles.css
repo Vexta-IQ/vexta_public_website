@@ -814,6 +814,13 @@ ul {
     gap: var(--spacing-6);
 }
 
+/* Four cards: two by two on wide screens instead of three and an orphan. */
+@media (min-width: 769px) {
+    .why-grid.data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .why-card {
     border-radius: 28px;
     padding: var(--spacing-8);
