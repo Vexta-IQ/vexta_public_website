@@ -1888,9 +1888,10 @@ ul {
     margin: 0;
 }
 
-/* Inspections IQ architecture: the steps read as a pipeline, with the link
-   between two stages (data-link) on the arrow that joins them. The label
-   is decoration; each step's text already names the link. */
+/* Inspections IQ architecture: the steps read as a pipeline, with an arrow
+   pointing at the next one. Stacked on phones, the arrow also carries the
+   link (data-link); side by side, only the arrow, so the cards keep their
+   width. Decoration either way: each step's text already names the link. */
 .flow-steps {
     margin-top: var(--spacing-8);
 }
@@ -1923,25 +1924,15 @@ ul {
 }
 
 .flow-steps .product-step[data-link]::after {
-    content: attr(data-link) "  →";
-    white-space: pre;
     position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translate(-50%, 0);
-    margin-top: calc(var(--spacing-6) / 2 - 0.75em);
-    font-size: var(--font-size-xs);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--accent-secondary);
-    background: var(--bg-primary);
-    padding: 0 var(--spacing-2);
-    line-height: 1.5;
+    font-size: var(--font-size-2xl);
+    line-height: 1;
+    text-align: center;
 }
 
-/* Stacked: the arrow points down between cards. */
-@media (max-width: 1199px) {
+/* Stacked: the arrow points down, centred in the gap under each card. */
+@media (max-width: 768px) {
     .flow-steps {
         grid-template-columns: 1fr;
         gap: var(--spacing-10);
@@ -1949,12 +1940,19 @@ ul {
 
     .flow-steps .product-step[data-link]::after {
         content: attr(data-link) "  ↓";
-        margin-top: calc(var(--spacing-10) / 2 - 0.75em);
+        white-space: pre;
+        left: 50%;
+        top: 100%;
+        transform: translate(-50%, calc(var(--spacing-10) / 2 - 50%));
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 }
 
-/* Two by two in between: an arrow under a card would point at the wrong
-   neighbour, so the link labels hide; every card's text names its link. */
+/* Two by two: an arrow under a card would point at the wrong neighbour,
+   so there are none. */
 @media (min-width: 769px) and (max-width: 1199px) {
     .flow-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1966,40 +1964,20 @@ ul {
     }
 }
 
-/* Side by side: the label sits in the gap between cards, with a larger
-   arrow under it. */
+/* Side by side: the arrow sits centred in the gap to the right. */
 @media (min-width: 1200px) {
     .flow-steps {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: var(--spacing-16);
-    }
-
-    .flow-steps .product-step[data-link]::after,
-    .flow-steps .product-step[data-link]::before {
-        position: absolute;
-        left: 100%;
-        width: var(--spacing-16);
-        margin: 0;
-        padding: 0;
-        text-align: center;
-        background: none;
-        color: var(--accent-secondary);
+        gap: var(--spacing-8);
     }
 
     .flow-steps .product-step[data-link]::after {
-        content: attr(data-link);
-        top: 50%;
-        transform: translateY(-130%);
-        font-size: 0.6875rem;
-        letter-spacing: 0.06em;
-    }
-
-    .flow-steps .product-step[data-link]::before {
         content: "→";
+        font-size: var(--font-size-4xl);
+        left: 100%;
         top: 50%;
-        transform: translateY(-35%);
-        font-size: var(--font-size-2xl);
-        line-height: 1;
+        width: var(--spacing-8);
+        transform: translateY(-50%);
     }
 }
 
