@@ -1899,6 +1899,23 @@ ul {
     position: relative;
 }
 
+.flow-img {
+    display: block;
+    width: calc(100% + 2 * var(--spacing-6));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin: calc(-1 * var(--spacing-6)) calc(-1 * var(--spacing-6)) var(--spacing-5);
+    border-radius: 20px 20px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* A screen, not a photo: show its top-left corner, where the content is. */
+.flow-img-ui {
+    object-position: left top;
+}
+
 .flow-gear {
     display: inline-block;
     font-size: var(--font-size-sm);
