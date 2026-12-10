@@ -434,6 +434,27 @@ ul {
     transform: translateX(4px);
 }
 
+/* Product screenshot under the hero call to action */
+.hero-shot {
+    width: 100%;
+    max-width: 960px;
+    margin-top: var(--spacing-12);
+}
+
+.hero-shot figcaption {
+    text-align: center;
+}
+
+.hero-shot figcaption a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hero-shot figcaption a:hover {
+    text-decoration: underline;
+}
+
 /* Clients Carousel */
 .clients-section {
     margin-top: var(--spacing-12);
