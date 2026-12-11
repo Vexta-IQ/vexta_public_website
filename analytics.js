@@ -18,7 +18,7 @@
 
     var CONFIG = {
         ga4: 'G-MG84KWXZ7E',        // GA4 Measurement ID
-        linkedin: '',               // LinkedIn Insight Tag partner id
+        linkedin: '10600780',       // LinkedIn Insight Tag partner id
         linkedinLeadConversion: '', // LinkedIn conversion id for a sent contact form
         clarity: '',                // Microsoft Clarity project id
         hosts: ['vexta.lat', 'www.vexta.lat']
