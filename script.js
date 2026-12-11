@@ -145,6 +145,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
 
                 if (response.ok) {
+                    // analytics.js counts it as a lead; only the module goes, never name or email.
+                    document.dispatchEvent(new CustomEvent('vexta:lead', {
+                        detail: { module: formData.solucion, language: currentLang }
+                    }));
                     showFormMessage(contactForm, t.successMessage, 'success');
                     contactForm.reset();
                 } else {
