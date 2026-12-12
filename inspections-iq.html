@@ -28,6 +28,7 @@
 
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script src="analytics.js" defer></script>
 </head>
 <body>
     <div class="bg-parallax" id="bgParallax"></div>
@@ -137,22 +138,26 @@
                     <dl class="product-detect-list">
                         <div>
                             <dt>Pozos</dt>
-                            <dd>Estado de producción por termografía (en producción, recirculando o sin producción), derrames en boca de pozo y en la locación, cubrecorreas, perno pie de biela, estribo guardacable, HIPPS y VSS posiblemente inhibidas, manómetros en cero, gabinetes abiertos y materiales sueltos.</dd>
+                            <dd>Estado de producción por termografía (en producción, recirculando o sin producción), derrames en boca de pozo y en la locación, cubrecorreas, perno pie de biela, estribo guardacable, HIPPS y VSS posiblemente inhibidas, manómetros en cero, pérdidas en bombas, gabinetes abiertos y materiales sueltos.</dd>
                         </div>
                         <div>
                             <dt>Baterías, plantas y colectores</dt>
-                            <dd>Nivel de químicos en IBC y skids, corrosión, chorreaduras, bocas abiertas y objetos sueltos en tanques, y termografía de manifold.</dd>
+                            <dd>Nivel de químicos en IBC y skids, corrosión, chorreaduras, bocas abiertas y objetos sueltos en tanques, calentadores y termografía de manifold.</dd>
                         </div>
                         <div>
                             <dt>Ductos</dt>
                             <dd>Derrames sobre la traza y mojones de señalización caídos.</dd>
                         </div>
                         <div>
+                            <dt>Líneas eléctricas y subestaciones</dt>
+                            <dd>Líneas de media y baja tensión, fallas en conexiones de conductores y nidos en postes.</dd>
+                        </div>
+                        <div>
                             <dt>Seguridad patrimonial</dt>
-                            <dd>Personas y vehículos dentro o junto al cerco, de día y de noche, portones abiertos, conteo de camiones, censo de vehículos y detección de incendios.</dd>
+                            <dd>Personas y vehículos dentro o junto al cerco, de día y de noche, portones abiertos, iluminación nocturna, conteo de camiones, censo de vehículos y detección de incendios.</dd>
                         </div>
                     </dl>
-                    <p class="product-note"><strong>En desarrollo:</strong> calentadores, pérdidas en bombas, iluminación nocturna y líneas eléctricas de media y baja tensión.</p>
+                    <p class="product-note"><strong>Estos son solo algunos de los casos de uso que ya tenemos desarrollados.</strong> Todas las semanas desarrollamos casos de uso nuevos.</p>
                 </div>
                 <div class="findings" role="region" aria-roledescription="carrusel" aria-labelledby="findings-title" data-aos="fade-up">
                     <div class="findings-head">
@@ -311,6 +316,14 @@
                         <li>
                             <figure class="product-figure">
                                 <div class="product-shot">
+                                    <img src="assets/inspections/finding-electrical-fault-662.webp" srcset="assets/inspections/finding-electrical-fault-662.webp 662w" sizes="(max-width: 768px) 320px, 480px" width="662" height="712" alt="Foto aérea de una subestación eléctrica con una falla en la conexión de un conductor, marcada por el modelo" loading="lazy" decoding="async">
+                                </div>
+                                <figcaption>Falla eléctrica en la conexión de un conductor, en una subestación.</figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="product-figure">
+                                <div class="product-shot">
                                     <img src="assets/inspections/field-corrosion-960.webp" srcset="assets/inspections/field-corrosion-640.webp 640w, assets/inspections/field-corrosion-960.webp 960w, assets/inspections/field-corrosion-1023.webp 1023w" sizes="(max-width: 768px) 320px, 480px" width="1023" height="839" alt="Foto aérea de un colector con puntos de corrosión marcados en las bridas" loading="lazy" decoding="async">
                                 </div>
                                 <figcaption>Corrosión en las bridas de un colector.</figcaption>
@@ -405,7 +418,7 @@
                             </figure>
                         </li>
                     </ul>
-                    <p class="product-note">Fotos de inspecciones en operación, sin nombres de campo ni de pozo.</p>
+                    <p class="product-note">Una selección de hallazgos de inspecciones en operación, sin nombres de campo ni de pozo.</p>
                 </div>
             </div>
         </section>

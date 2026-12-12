@@ -460,9 +460,9 @@ ul {
 .product-figure.hero-shot {
     width: 100%;
     max-width: 960px;
-    /* Clear of the call to action, so the button reads as the end of the
-       pitch and the screenshot as what comes next. */
-    margin-top: clamp(var(--spacing-12), 7vw, var(--spacing-24));
+    /* Close enough to the pitch to read as its proof, and to bring the
+       clients strip up; on phones it stays clear of the hero button. */
+    margin-top: clamp(var(--spacing-8), 3.5vw, var(--spacing-12));
 }
 
 .hero-shot figcaption {
@@ -2337,4 +2337,60 @@ ul {
    (/.netlify/scripts/hud). Hidden here; the supported way is a paid plan. */
 #nl-badge-frame {
     display: none !important;
+}
+
+/* Consent banner (analytics.js): shown only to visitors from the EU, the UK and
+   Switzerland until they choose, and from the privacy policy's preferences button.
+   Both choices carry the same weight on purpose. */
+.consent-banner {
+    position: fixed;
+    left: var(--spacing-4);
+    right: var(--spacing-4);
+    bottom: var(--spacing-4);
+    z-index: 1100;
+    max-width: 44rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3) var(--spacing-4);
+    padding: var(--spacing-4) var(--spacing-5);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+}
+
+.consent-text {
+    flex: 1 1 18rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.consent-text a,
+.consent-text a:visited {
+    color: var(--accent-secondary);
+}
+
+.consent-actions {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+.consent-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+}
+
+.consent-btn:hover,
+.consent-btn:focus-visible {
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
+}
+
+.legal-article .consent-btn[hidden] {
+    display: none;
 }
