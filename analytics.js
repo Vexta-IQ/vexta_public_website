@@ -20,7 +20,7 @@
         ga4: 'G-MG84KWXZ7E',        // GA4 Measurement ID
         linkedin: '10600780',       // LinkedIn Insight Tag partner id
         linkedinLeadConversion: '31085452', // LinkedIn conversion id for a sent contact form
-        clarity: '',                // Microsoft Clarity project id
+        clarity: 'zrvfvxo3dh',      // Microsoft Clarity project id
         hosts: ['vexta.lat', 'www.vexta.lat']
     };
 
