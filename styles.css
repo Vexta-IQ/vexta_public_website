@@ -1898,6 +1898,12 @@ ul {
     color: var(--text-primary);
 }
 
+.product-note a {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .product-steps {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
