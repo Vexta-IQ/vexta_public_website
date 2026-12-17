@@ -265,10 +265,41 @@ document.addEventListener('DOMContentLoaded', function() {
         dialog.addEventListener('pointerdown', function(e) { pressedOutside = outside(e) && e.target !== dialog.querySelector('.lightbox-close'); });
         dialog.addEventListener('pointerup', function(e) { if (pressedOutside && outside(e)) dialog.close(); });
     }
-    dialog.addEventListener('close', function() { big.removeAttribute('src'); });
-    // Turned sideways on a phone, the dialog fills the screen, so light dismiss
-    // never sees a press outside it: a tap on its empty area closes it instead.
+    dialog.addEventListener('close', function() {
+        big.removeAttribute('src');
+        if (document.fullscreenElement) document.exitFullscreen().catch(function() {});
+    });
+    // Full screen on a phone, the dialog fills it, so light dismiss never sees
+    // a press outside it: a tap on its empty area closes it instead.
     dialog.addEventListener('click', function(e) { if (e.target === dialog) dialog.close(); });
+    // Leaving full screen (Android's back gesture does it first) closes the image
+    // too, unless it is this script leaving it because the lock was refused.
+    let leavingOnPurpose = false;
+    document.addEventListener('fullscreenchange', function() {
+        if (document.fullscreenElement) return;
+        if (!leavingOnPurpose && dialog.open) dialog.close();
+        leavingOnPurpose = false;
+    });
+
+    // A landscape screenshot on a phone held upright is shown full screen with
+    // the screen itself locked to landscape, where the browser allows it
+    // (Chrome on Android). The image is never turned by CSS: the system would
+    // turn it a second time when the visitor turns the phone to read it.
+    // Elsewhere (iPhone, desktop) it opens as is, and turning the phone just
+    // gives it more room.
+    const phoneUpright = window.matchMedia('(orientation: portrait) and (max-width: 768px)');
+    function showLandscape() {
+        const page = document.documentElement;
+        if (!phoneUpright.matches || !page.requestFullscreen || !screen.orientation || !screen.orientation.lock) return;
+        // The page goes full screen, not the dialog: Chrome refuses a <dialog>.
+        page.requestFullscreen({ navigationUI: 'hide' })
+            .then(function() { return screen.orientation.lock('landscape'); })
+            .catch(function() {
+                if (!document.fullscreenElement) return;
+                leavingOnPurpose = true;
+                document.exitFullscreen().catch(function() { leavingOnPurpose = false; });
+            });
+    }
 
     images.forEach(function(img) {
         const button = document.createElement('button');
@@ -281,9 +312,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const sources = (img.getAttribute('srcset') || '').split(',').map(function(s) { return s.trim().split(/\s+/)[0]; }).filter(Boolean);
             big.src = sources.length ? sources[sources.length - 1] : img.currentSrc || img.src;
             big.alt = img.alt;
-            dialog.classList.toggle('is-landscape', Number(img.getAttribute('width')) > Number(img.getAttribute('height')));
             dialog.setAttribute('aria-label', img.alt);
             dialog.showModal();
+            if (Number(img.getAttribute('width')) > Number(img.getAttribute('height'))) showLandscape();
         });
     });
 });
