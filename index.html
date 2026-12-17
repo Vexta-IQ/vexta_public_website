@@ -30,6 +30,21 @@
     
     <link rel="stylesheet" href="styles.css">
     <script src="analytics.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Vexta",
+      "url": "https://vexta.lat/",
+      "logo": "https://vexta.lat/assets/logo.png",
+      "sameAs": ["https://www.linkedin.com/company/vexta-ai/"],
+      "description": "IA y Data Physics para Oil & Gas: diagnóstico de pozos, operaciones, reservorio e inspección con drones.",
+      "founder": [
+        {"@type": "Person", "name": "Eugenio Leiguarda", "sameAs": "https://www.linkedin.com/in/eugenioleiguarda/"},
+        {"@type": "Person", "name": "Diego Leiguarda", "sameAs": "https://www.linkedin.com/in/diegoleiguarda/"}
+      ]
+    }
+    </script>
 </head>
 <body>
     <div class="bg-parallax" id="bgParallax"></div>
@@ -411,6 +426,7 @@
                 <form name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contacto-form" id="contactForm">
 <input type="hidden" name="form-name" value="demo" />
 <input type="hidden" name="bot-field" />
+<input type="hidden" name="site_language" value="es" />
                     <div class="form-group">
                         <label for="nombre" class="sr-only">Nombre y Apellido</label>
                         <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Nombre y Apellido" required>
