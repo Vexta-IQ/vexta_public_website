@@ -30,6 +30,21 @@
 
     <link rel="stylesheet" href="../styles.css">
     <script src="../analytics.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Vexta",
+      "url": "https://vexta.lat/",
+      "logo": "https://vexta.lat/assets/logo.png",
+      "sameAs": ["https://www.linkedin.com/company/vexta-ai/"],
+      "description": "AI and Data Physics for Oil & Gas: well diagnosis, operations, reservoir and drone inspection.",
+      "founder": [
+        {"@type": "Person", "name": "Eugenio Leiguarda", "sameAs": "https://www.linkedin.com/in/eugenioleiguarda/"},
+        {"@type": "Person", "name": "Diego Leiguarda", "sameAs": "https://www.linkedin.com/in/diegoleiguarda/"}
+      ]
+    }
+    </script>
 </head>
 <body>
     <div class="bg-parallax" id="bgParallax"></div>
@@ -405,12 +420,13 @@
 
             <div class="contacto-grid">
                 <div class="contacto-text ocultar-en-movil" data-aos="fade-up" data-aos-delay="100">
-    <p>If you are interested in any of our products, complete the form...</p>
+    <p>Complete the form and we will get in touch.</p>
 </div>
 
                 <form name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contacto-form" id="contactForm">
 <input type="hidden" name="form-name" value="demo" />
 <input type="hidden" name="bot-field" />
+<input type="hidden" name="site_language" value="en" />
                     <div class="form-group">
                         <label for="nombre" class="sr-only">Full Name</label>
                         <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Full Name" required>
@@ -420,16 +436,12 @@
                         <input type="email" id="email" name="email" class="form-input" placeholder="Email" required>
                     </div>
                     <div class="form-group">
-                        <label for="solucion" class="sr-only">Module of interest</label>
+                        <label for="solucion" class="sr-only">Reason for contact</label>
                         <select id="solucion" name="solucion" class="form-select" required>
-                            <option value="" disabled selected>Module of interest</option>
-                            <option value="prodeng">ProdEng IQ</option>
-                            <option value="operations">Operations IQ</option>
-                            <option value="inspections">Inspections IQ</option>
-                            <option value="reservoir">Reservoir IQ</option>
-                            <option value="drilling">Drilling IQ</option>
-                            <option value="completions">Completions IQ</option>
-                            <option value="maintenance">Predictive maintenance</option>
+                            <option value="" disabled selected>Reason for contact</option>
+                            <option value="modules">Vexta IQ modules</option>
+                            <option value="custom">Custom development</option>
+                            <option value="other">Partnerships, suppliers or other</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-submit">Send</button>
