@@ -94,6 +94,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const t = translations[currentLang];
 
     if (contactForm) {
+        // A module without its own page links to the form: the reason comes
+        // chosen, and the module travels in a hidden field.
+        const reason = document.getElementById('solucion');
+        const moduleField = contactForm.querySelector('input[name="modulo"]');
+        document.querySelectorAll('a.module-link[data-module]').forEach(function(link) {
+            link.addEventListener('click', function() {
+                reason.value = 'modules';
+                if (moduleField) moduleField.value = link.dataset.module;
+            });
+        });
+        reason.addEventListener('change', function() {
+            if (moduleField && reason.value !== 'modules') moduleField.value = '';
+        });
+
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
 
@@ -366,3 +380,101 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Inspections IQ "Cómo funciona": a scroll story. The four cards become text
+// beside a fixed stage that shows the active step's picture and a rail of the
+// steps; the step nearest the middle of the screen is the active one. Built
+// here, so without JavaScript the cards stay as they are.
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.querySelector('#como-funciona .flow-steps');
+    if (!list || !('IntersectionObserver' in window)) return;
+    const steps = Array.from(list.children);
+    const en = getCurrentLanguage() === 'en';
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const phone = window.matchMedia('(max-width: 768px)');
+
+    const story = document.createElement('div');
+    story.className = 'flow-story';
+    const stage = document.createElement('div');
+    stage.className = 'flow-stage';
+    const rail = document.createElement('nav');
+    rail.className = 'flow-rail';
+    rail.setAttribute('aria-label', en ? 'Stages of the flow' : 'Etapas del flujo');
+    const frame = document.createElement('div');
+    frame.className = 'flow-frame';
+    const gear = document.createElement('p');
+    gear.className = 'flow-frame-gear';
+    gear.setAttribute('aria-hidden', 'true');
+    const count = document.createElement('p');
+    count.className = 'flow-count';
+    count.setAttribute('aria-hidden', 'true');
+
+    const dots = [], links = [], pictures = [];
+    steps.forEach(function(step, i) {
+        const title = step.querySelector('h3').textContent;
+        const cell = document.createElement('div');
+        cell.className = 'flow-rail-step';
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'flow-rail-dot';
+        dot.textContent = String(i + 1).padStart(2, '0');
+        dot.setAttribute('aria-label', (en ? 'Stage ' : 'Etapa ') + (i + 1) + ': ' + title);
+        dot.addEventListener('click', function() {
+            // On a phone the stage covers the top of the screen: the step goes just under it.
+            // 80 is the fixed header's height (styles.css).
+            const top = step.getBoundingClientRect().top + window.scrollY;
+            const target = phone.matches
+                ? top - 80 - stage.offsetHeight - 16
+                : top - (window.innerHeight - step.offsetHeight) / 2;
+            window.scrollTo({ top: target, behavior: still.matches ? 'auto' : 'smooth' });
+            show(i);
+        });
+        cell.append(dot);
+        dots.push(dot);
+        if (step.dataset.link) {
+            const link = document.createElement('span');
+            link.className = 'flow-rail-link';
+            link.setAttribute('aria-hidden', 'true');
+            link.innerHTML = '<span class="flow-rail-label"></span><span class="flow-rail-packet"></span>';
+            link.firstChild.textContent = step.dataset.link;
+            cell.append(link);
+            links.push(link);
+        }
+        rail.append(cell);
+        const picture = step.querySelector('.flow-img').cloneNode();
+        picture.removeAttribute('class');
+        picture.loading = i === 0 ? 'eager' : 'lazy';
+        frame.append(picture);
+        pictures.push(picture);
+    });
+    frame.append(gear);
+    stage.append(rail, frame, count);
+    list.parentNode.insertBefore(story, list);
+    story.append(stage, list);
+
+    let active = -1;
+    function show(i) {
+        if (i === active) return;
+        active = i;
+        steps.forEach(function(step, j) { step.classList.toggle('is-active', j === i); });
+        pictures.forEach(function(picture, j) { picture.classList.toggle('is-active', j === i); });
+        dots.forEach(function(dot, j) {
+            dot.classList.toggle('is-done', j < i);
+            if (j === i) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current');
+        });
+        links.forEach(function(link, j) {
+            link.classList.toggle('is-done', j < i);
+            link.classList.toggle('is-moving', j === i);
+        });
+        gear.textContent = steps[i].querySelector('.flow-gear').textContent;
+        count.textContent = (en ? 'Stage ' : 'Etapa ') + (i + 1) + (en ? ' of ' : ' de ') + steps.length;
+    }
+    show(0);
+
+    // The active step is the one crossing a thin band at the middle of the screen.
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) show(steps.indexOf(entry.target));
+        });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function(step) { observer.observe(step); });
+});
