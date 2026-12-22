@@ -1,1 +1,19 @@
+# One address per page: the .html form redirects to the clean one, which
+# is what the canonical tags and the sitemap name. Forced (!) because the
+# .html file exists and would otherwise be served as is.
+/index.html  /  301!
+/en/index.html  /en/  301!
+/prodeng-iq.html  /prodeng-iq  301!
+/inspections-iq.html  /inspections-iq  301!
+/reservoir-iq.html  /reservoir-iq  301!
+/operations-iq.html  /operations-iq  301!
+/politica-de-privacidad.html  /politica-de-privacidad  301!
+/terminos-de-uso.html  /terminos-de-uso  301!
+/en/prodeng-iq.html  /en/prodeng-iq  301!
+/en/inspections-iq.html  /en/inspections-iq  301!
+/en/reservoir-iq.html  /en/reservoir-iq  301!
+/en/operations-iq.html  /en/operations-iq  301!
+/en/politica-de-privacidad.html  /en/politica-de-privacidad  301!
+/en/terminos-de-uso.html  /en/terminos-de-uso  301!
+
 /.well-known/microsoft-identity-association.json  /microsoft-identity-association.json  200

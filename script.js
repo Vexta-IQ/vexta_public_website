@@ -52,10 +52,17 @@ document.addEventListener('DOMContentLoaded', function() {
     // Smooth Scroll for Anchor Links (enhanced)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            
+            // "#" alone (the home logo) is not a valid selector: go to the top.
+            const id = this.getAttribute('href').slice(1);
+            if (!id) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                return;
+            }
+            const target = document.getElementById(decodeURIComponent(id));
+
             if (target) {
+                e.preventDefault();
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;

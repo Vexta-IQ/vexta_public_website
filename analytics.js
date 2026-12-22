@@ -149,7 +149,7 @@
     }
     function showBanner() {
         if (banner) return;
-        var privacy = (en ? '/en' : '') + '/politica-de-privacidad.html#cookies';
+        var privacy = (en ? '/en' : '') + '/politica-de-privacidad#cookies';
         banner = document.createElement('div');
         banner.className = 'consent-banner';
         banner.setAttribute('role', 'region');
@@ -187,7 +187,7 @@
         return 'page';
     }
 
-    var MODULE_PAGE = /(prodeng|operations|inspections|reservoir)-iq\.html/;
+    var MODULE_PAGE = /(prodeng|operations|inspections|reservoir)-iq(\.html)?(?=$|[?#])/;
 
     document.addEventListener('click', function (e) {
         var zoom = e.target.closest('.product-zoom');

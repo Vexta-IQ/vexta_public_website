@@ -33,7 +33,7 @@ jobs:
       # and srcset entry. External links are skipped: a third-party site that
       # is down for a minute must not turn a pull request red.
       - run: >-
-          npx --yes linkinator@6 . --recurse
+          npx --yes linkinator@8 . --recurse --clean-urls
           --skip '^https?://(?!localhost|127\.0\.0\.1)'
           --verbosity error
 
