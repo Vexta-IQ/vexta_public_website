@@ -2033,6 +2033,277 @@ ul {
     }
 }
 
+/* Inspections IQ "Cómo funciona" as a scroll story (script.js adds .flow-story;
+   without JavaScript the cards above stay). One scene stays fixed beside the
+   text: the stage on the left shows the active step's picture and a rail of
+   the four steps, with the link the data travels to the next one. */
+.flow-story {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12);
+    align-items: flex-start;
+    margin-top: var(--spacing-8);
+}
+
+.flow-stage {
+    flex: 1 1 460px;
+    min-width: 0;
+    position: sticky;
+    top: calc(80px + var(--spacing-6));
+    z-index: 1;
+}
+
+.flow-rail {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-5);
+}
+
+.flow-rail-step {
+    display: flex;
+    align-items: center;
+}
+
+.flow-rail-step:not(:last-child) {
+    flex: 1 1 0;
+}
+
+.flow-rail-dot {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--border-light);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font: 700 var(--font-size-xs) / 1 var(--font-family);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.flow-rail-dot.is-done {
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
+}
+
+.flow-rail-dot[aria-current="step"] {
+    border-color: var(--accent-secondary);
+    background: var(--accent-secondary);
+    color: var(--bg-primary);
+}
+
+.flow-rail-dot:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+}
+
+.flow-rail-link {
+    flex: 1;
+    position: relative;
+    height: 2px;
+    margin: 0 var(--spacing-2);
+    background: var(--border-color);
+    transition: background 0.3s ease;
+}
+
+.flow-rail-link.is-done {
+    background: var(--accent-secondary);
+}
+
+.flow-rail-label {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.flow-rail-link.is-moving .flow-rail-label {
+    color: var(--accent-secondary);
+}
+
+/* The data on its way to the next step. */
+.flow-rail-packet {
+    display: none;
+    position: absolute;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--accent-secondary);
+    box-shadow: 0 0 12px var(--accent-secondary);
+    animation: flow-packet 1.6s ease-in-out infinite;
+}
+
+.flow-rail-link.is-moving .flow-rail-packet {
+    display: block;
+}
+
+@keyframes flow-packet {
+    from { left: 0; }
+    to { left: 100%; }
+}
+
+.flow-frame {
+    position: relative;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-secondary);
+}
+
+.flow-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.6s ease, transform 0.8s ease;
+}
+
+.flow-frame img.is-active {
+    opacity: 1;
+    transform: none;
+}
+
+.flow-frame-gear {
+    position: absolute;
+    left: var(--spacing-4);
+    bottom: var(--spacing-4);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.flow-count {
+    margin: var(--spacing-3) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.flow-story .flow-steps {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: block;
+    margin: 0;
+}
+
+.flow-story .product-step {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 0.6;
+    transition: opacity 0.4s ease;
+}
+
+.flow-story .product-step.is-active {
+    opacity: 1;
+}
+
+.flow-story .flow-img {
+    display: none;
+}
+
+.flow-story .product-step h3 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-3);
+}
+
+.flow-story .product-step p {
+    font-size: var(--font-size-lg);
+    max-width: 460px;
+}
+
+.flow-story .product-step .flow-gear {
+    font-size: var(--font-size-sm);
+    align-self: flex-start;
+}
+
+/* The link to the next step, under its text, at every width. */
+.flow-story .flow-steps .product-step[data-link]::after {
+    content: "↓ " attr(data-link);
+    display: block;
+    position: static;
+    transform: none;
+    margin-top: var(--spacing-5);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--text-muted);
+    white-space: normal;
+    width: auto;
+}
+
+/* Phones: the stage stays at the top, under the header, and the text
+   passes beneath it. */
+@media (max-width: 768px) {
+    .flow-story {
+        gap: var(--spacing-4);
+    }
+
+    .flow-stage {
+        top: 80px;
+        padding: var(--spacing-3) 0;
+        background: var(--bg-primary);
+        /* solid edge to edge, not just inside the container's gutters */
+        box-shadow: 0 0 0 100vmax var(--bg-primary);
+        clip-path: inset(0 -100vmax);
+    }
+
+    .flow-frame {
+        height: 200px;
+    }
+
+    .flow-count {
+        display: none;
+    }
+
+    /* The text starts at the top of its step, so the step turns active while
+       its heading is already below the stage, not hidden under it. */
+    .flow-story .product-step {
+        min-height: 60vh;
+        justify-content: flex-start;
+    }
+
+    .flow-story .product-step h3 {
+        font-size: var(--font-size-2xl);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-rail-dot,
+    .flow-rail-link,
+    .flow-frame img,
+    .flow-story .product-step {
+        transition: none;
+    }
+
+    .flow-rail-packet {
+        animation: none;
+        left: 50%;
+    }
+}
+
 .product-detect-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
