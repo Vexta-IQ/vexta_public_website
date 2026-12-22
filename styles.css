@@ -2153,7 +2153,7 @@ ul {
 
 .flow-frame {
     position: relative;
-    height: 420px;
+    aspect-ratio: 4 / 3;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -2176,10 +2176,20 @@ ul {
     transform: none;
 }
 
+/* The drone flies near the top of its photo, and the dock sits low in its own:
+   frame each so the subject is whole, however wide the stage is. */
+.flow-frame img:nth-of-type(1) {
+    object-position: 50% 8%;
+}
+
+.flow-frame img:nth-of-type(2) {
+    object-position: 50% 70%;
+}
+
 .flow-frame-gear {
     position: absolute;
     left: var(--spacing-4);
-    bottom: var(--spacing-4);
+    top: var(--spacing-4);
     padding: 6px 12px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.85);
@@ -2271,6 +2281,7 @@ ul {
     }
 
     .flow-frame {
+        aspect-ratio: auto;
         height: 200px;
     }
 
