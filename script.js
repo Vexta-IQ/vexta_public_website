@@ -94,6 +94,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const t = translations[currentLang];
 
     if (contactForm) {
+        // A module without its own page links to the form: the reason comes
+        // chosen, and the module travels in a hidden field.
+        const reason = document.getElementById('solucion');
+        const moduleField = contactForm.querySelector('input[name="modulo"]');
+        document.querySelectorAll('a.module-link[data-module]').forEach(function(link) {
+            link.addEventListener('click', function() {
+                reason.value = 'modules';
+                if (moduleField) moduleField.value = link.dataset.module;
+            });
+        });
+        reason.addEventListener('change', function() {
+            if (moduleField && reason.value !== 'modules') moduleField.value = '';
+        });
+
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
 
