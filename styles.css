@@ -2671,3 +2671,14 @@ ul {
 .legal-article .consent-btn[hidden] {
     display: none;
 }
+
+/* Inspections IQ, "Antes del primer vuelo": the steps sit under the intro,
+   and the two route kinds under their own lead line. */
+.plan-steps {
+    margin-top: var(--spacing-8);
+}
+
+.plan-routes-lead {
+    margin-top: var(--spacing-10);
+    margin-bottom: var(--spacing-6);
+}

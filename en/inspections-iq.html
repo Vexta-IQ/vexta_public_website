@@ -447,7 +447,6 @@
                         <figcaption>An open belt guard, marked on the RGB image.</figcaption>
                     </figure>
                 </div>
-                <p class="product-note">The screenshots come from the platform in operation, with the client's and the field's names hidden.</p>
             </div>
         </section>
 
@@ -469,19 +468,53 @@
 
         <section class="product-section" id="planificacion">
             <div class="container">
-                <h2 class="product-h2" data-aos="fade-up">Before installing: routes and coverage</h2>
+                <h2 class="product-h2" data-aos="fade-up">Before the first flight: coverage, priorities and routes</h2>
+                <p class="product-intro" data-aos="fade-up">Every flight plan is designed for the client's field, with our own route optimizer deciding what is flown and how often according to how important each asset is.</p>
+                <ol class="product-steps plan-steps" data-aos="fade-up">
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">01</span>
+                        <h3>Coverage</h3>
+                        <p>Using the real terrain and the location of the assets, we simulate each dock's range and its radio link with the drone, to place it where it reaches the most assets with a stable signal and to see whether a repeater antenna is needed.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">02</span>
+                        <h3>Priorities</h3>
+                        <p>With the client we rank the assets by importance, for example A, B and C wells, and agree which findings to look for on each one and how critical they are.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">03</span>
+                        <h3>Survey</h3>
+                        <p>Once the dock is installed, a first flight takes an overhead photo of every asset and confirms its coordinates before the routes are designed, so they do not have to be redone.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">04</span>
+                        <h3>Routes and frequencies</h3>
+                        <p>The optimizer orders the waypoints so that each flight fits its window, and returns more often to the most important assets. Routes are adjusted during operation.</p>
+                    </li>
+                </ol>
+                <p class="product-intro plan-routes-lead" data-aos="fade-up">Each dock combines two kinds of route:</p>
+                <dl class="product-detect-list" data-aos="fade-up">
+                    <div>
+                        <dt>Critical route</dt>
+                        <dd>Only the priority assets and the critical findings, such as a spill or an intrusion. It has fewer waypoints and is flown most often.</dd>
+                    </div>
+                    <div>
+                        <dt>Full route</dt>
+                        <dd>Every asset within the dock's reach and every finding, including the less urgent ones. It is flown once a month or once every two months.</dd>
+                    </div>
+                </dl>
                 <div class="product-gallery" data-aos="fade-up">
-                    <figure class="product-figure">
-                        <div class="product-shot">
-                            <img src="../assets/inspections/route-plan-960.webp" srcset="../assets/inspections/route-plan-640.webp 640w, ../assets/inspections/route-plan-960.webp 960w, ../assets/inspections/route-plan-1280.webp 1280w, ../assets/inspections/route-plan-1776.webp 1776w" sizes="(max-width: 768px) 100vw, 560px" width="1776" height="1526" alt="Map of routes leaving a dock towards the wells" loading="lazy" decoding="async">
-                        </div>
-                        <figcaption><strong>Route optimization.</strong> We build the routes with our own engine from the client's well list: more visits to the most critical wells, separate day and night cycles, and every route within the drone's range. <span class="product-caption-note">Each line is a route that leaves the dock and returns.</span></figcaption>
-                    </figure>
                     <figure class="product-figure">
                         <div class="product-shot">
                             <img src="../assets/inspections/coverage-sim-960.webp" srcset="../assets/inspections/coverage-sim-640.webp 640w, ../assets/inspections/coverage-sim-960.webp 960w, ../assets/inspections/coverage-sim-1280.webp 1280w, ../assets/inspections/coverage-sim-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 560px" width="1920" height="1146" alt="Two maps of the drone&#x27;s signal coverage over the terrain" loading="lazy" decoding="async">
                         </div>
                         <figcaption><strong>Coverage simulation.</strong> Using the real terrain, we simulate where the drone will have signal, where the dock and antennas should go, and which wells are covered. <span class="product-caption-note">Left: the dock alone. Right: with a repeater antenna.</span></figcaption>
+                    </figure>
+                    <figure class="product-figure">
+                        <div class="product-shot">
+                            <img src="../assets/inspections/route-plan-960.webp" srcset="../assets/inspections/route-plan-640.webp 640w, ../assets/inspections/route-plan-960.webp 960w, ../assets/inspections/route-plan-1280.webp 1280w, ../assets/inspections/route-plan-1776.webp 1776w" sizes="(max-width: 768px) 100vw, 560px" width="1776" height="1526" alt="Map of routes leaving a dock towards the wells" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption><strong>Route optimization.</strong> We build the routes with our own engine from the client's asset list: more visits to the most critical ones, separate day and night cycles, and every route within the drone's range. <span class="product-caption-note">Each line is a route that leaves the dock and returns.</span></figcaption>
                     </figure>
                 </div>
             </div>
