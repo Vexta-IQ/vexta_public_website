@@ -98,11 +98,19 @@ document.addEventListener('DOMContentLoaded', function() {
         // chosen, and the module travels in a hidden field.
         const reason = document.getElementById('solucion');
         const moduleField = contactForm.querySelector('input[name="modulo"]');
+        function chooseModule(module) {
+            reason.value = 'modules';
+            if (moduleField) moduleField.value = module;
+        }
+        // The platform's module list links here too, naming the module in
+        // utm_content. Only a module this page links to the form is taken.
+        const params = new URLSearchParams(window.location.search);
+        const fromPlatform = params.get('utm_campaign') === 'hub_modulos' ? params.get('utm_content') : null;
         document.querySelectorAll('a.module-link[data-module]').forEach(function(link) {
             link.addEventListener('click', function() {
-                reason.value = 'modules';
-                if (moduleField) moduleField.value = link.dataset.module;
+                chooseModule(link.dataset.module);
             });
+            if (link.dataset.module === fromPlatform) chooseModule(fromPlatform);
         });
         reason.addEventListener('change', function() {
             if (moduleField && reason.value !== 'modules') moduleField.value = '';
