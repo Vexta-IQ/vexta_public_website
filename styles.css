@@ -2450,6 +2450,10 @@ ul {
     align-items: center;
 }
 
+.product-split + .container {
+    margin-top: var(--spacing-10);
+}
+
 .product-narrow {
     max-width: 800px;
 }
@@ -2466,6 +2470,71 @@ ul {
 .product-cta .product-intro {
     margin-left: auto;
     margin-right: auto;
+}
+
+/* A comment by Vex, the assistant, written as text (Drilling IQ) */
+.vex-note {
+    padding: var(--spacing-6);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.vex-note p,
+.vex-note ul,
+.vex-note dl {
+    margin: 0 0 var(--spacing-3);
+}
+
+.vex-note ul {
+    list-style: disc;
+    padding-left: var(--spacing-6);
+}
+
+.vex-note .vex-note-meta {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.vex-note-meta:last-child {
+    margin-bottom: 0;
+}
+
+.vex-note-level {
+    display: inline-block;
+    margin-right: var(--spacing-2);
+    padding: 0 var(--spacing-3);
+    border: 1px solid #f87171;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #fca5a5;
+}
+
+.vex-note .vex-note-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-primary);
+}
+
+.vex-note .vex-note-label {
+    margin-bottom: var(--spacing-1);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.vex-note dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--spacing-4);
+    padding: var(--spacing-1) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vex-note dd {
+    margin: 0;
+    color: var(--text-primary);
 }
 
 /* Full-size view of a product screenshot */
