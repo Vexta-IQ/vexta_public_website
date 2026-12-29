@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservoir IQ: secundaria, ensayos de fall-off y oportunidades behind pipe | VEXTA</title>
-    <meta name="description" content="Reservoir IQ optimiza la secundaria por capa y malla, interpreta ensayos de fall-off automáticamente y encuentra oportunidades behind pipe.">
+    <title>Reservoir IQ: secundaria por capa, del modelo al plan de acción | VEXTA</title>
+    <meta name="description" content="Reservoir IQ lleva la secundaria del modelo estático a un plan de acción por pozo y capa: conectividad, barrido, recomendaciones y proyecciones.">
     <link rel="canonical" href="https://vexta.lat/reservoir-iq.html">
     <link rel="alternate" hreflang="es" href="https://vexta.lat/reservoir-iq.html">
     <link rel="alternate" hreflang="en" href="https://vexta.lat/en/reservoir-iq.html">
     <link rel="alternate" hreflang="x-default" href="https://vexta.lat/reservoir-iq.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexta">
-    <meta property="og:title" content="Reservoir IQ: secundaria, ensayos de fall-off y oportunidades behind pipe | VEXTA">
-    <meta property="og:description" content="Reservoir IQ optimiza la recuperación secundaria por capa y malla, interpreta ensayos de fall-off en forma automática y encuentra oportunidades behind pipe en mucho menos tiempo que el análisis tradicional.">
+    <meta property="og:title" content="Reservoir IQ: secundaria por capa, del modelo al plan de acción | VEXTA">
+    <meta property="og:description" content="Reservoir IQ calcula la conectividad y el barrido de la secundaria capa por capa, prioriza acciones por pozo y proyecta escenarios. También interpreta ensayos de fall-off y busca oportunidades behind pipe.">
     <meta property="og:url" content="https://vexta.lat/reservoir-iq.html">
     <meta property="og:image" content="https://vexta.lat/assets/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -61,10 +61,10 @@
                     <a href="index.html#soluciones" class="product-back"><span aria-hidden="true">←</span> Módulos</a>
                     <p class="product-eyebrow">Reservorios · Reservoir IQ</p>
                     <h1 class="product-title">Más del reservorio, en menos tiempo</h1>
-                    <p class="product-lead">Reservoir IQ combina la ingeniería de reservorios tradicional con analítica de datos para optimizar la secundaria, interpretar ensayos de fall-off en forma automática y encontrar capas con potencial detrás del casing, en mucho menos tiempo que con el análisis tradicional.</p>
+                    <p class="product-lead">Reservoir IQ combina la ingeniería de reservorios tradicional con analítica de datos. Parte de la base de datos del yacimiento, muestra capa por capa qué barrió la secundaria y qué falta, y lo convierte en un plan de acción por pozo.</p>
                     <div class="product-actions">
                         <a href="index.html#contacto" class="btn btn-primary">Solicitar demo <span aria-hidden="true">→</span></a>
-                        <a href="#trabajos" class="product-link">Qué resuelve</a>
+                        <a href="#recorrido" class="product-link">Cómo funciona</a>
                     </div>
                     <ul class="product-tags" aria-label="Aplica en">
                         <li>Convencional</li>
@@ -72,40 +72,50 @@
                 </div>
                 <figure class="product-figure product-hero-figure">
                     <div class="product-shot">
-                        <img src="assets/reservoir/falloff-loglog-es.svg" width="960" height="600" alt="Gráfico log-log de un ensayo de fall-off: diferencia de presión y derivada de Bourdet, con la ventana de flujo radial marcada" fetchpriority="high" decoding="async">
+                        <img src="assets/reservoir/sweep-map-es.svg" width="960" height="600" alt="Mapa de una capa dividida en celdas barridas, parcialmente barridas y no barridas, con los inyectores y los productores" fetchpriority="high" decoding="async">
                     </div>
-                    <figcaption>Un fall-off interpretado en forma automática: la derivada de Bourdet se estabiliza y confirma la ventana de flujo radial. <span class="product-caption-note">Ensayo ilustrativo: datos sintéticos de un inyector con fractura vertical en un reservorio homogéneo, no de un pozo real.</span></figcaption>
+                    <figcaption>El barrido de una capa: alrededor de los inyectores el agua ya pasó; lo más claro es lo que falta barrer. <span class="product-caption-note">Datos ilustrativos, no de un yacimiento real.</span></figcaption>
                 </figure>
             </div>
         </section>
 
-        <section class="product-section" id="trabajos">
+        <section class="product-section" id="recorrido">
             <div class="container">
-                <h2 class="product-h2" data-aos="fade-up">Tres trabajos, un mismo equipo de subsuelo</h2>
-                <dl class="product-detect-list" data-aos="fade-up">
-                    <div>
-                        <dt>Secundaria por capa y malla</dt>
-                        <dd>Qué inyector influye sobre qué productor, en qué capa, y cómo redistribuir la inyección.</dd>
-                    </div>
-                    <div>
-                        <dt>Ensayos de fall-off</dt>
-                        <dd>Presión, permeabilidad, daño y régimen de flujo de cada inyector, a partir del archivo crudo del sensor.</dd>
-                    </div>
-                    <div>
-                        <dt>Oportunidades behind pipe</dt>
-                        <dd>Capas con hidrocarburo que nunca se produjeron, priorizadas para revisar.</dd>
-                    </div>
-                </dl>
+                <h2 class="product-h2" data-aos="fade-up">De la base de datos al plan de acción</h2>
+                <p class="product-intro" data-aos="fade-up">Una cadena de cálculos sobre los mismos datos. Cada uno parte del anterior, y se puede cambiar un parámetro y recalcular sin perder la versión previa.</p>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Modelo estático y reservas</dt>
+                            <dd>Controla la calidad de los datos, calcula saturaciones y petróleo original por capa y asigna la producción primaria.</dd>
+                        </div>
+                        <div>
+                            <dt>Conectividad</dt>
+                            <dd>Estima cuánto influye cada inyector sobre cada productor, en cada capa.</dd>
+                        </div>
+                        <div>
+                            <dt>Desplazamiento petróleo-agua</dt>
+                            <dd>Reconstruye el avance del agua y ubica el petróleo móvil que queda.</dd>
+                        </div>
+                        <div>
+                            <dt>Recomendaciones</dt>
+                            <dd>Cruza los resultados y propone acciones por pozo y capa, con prioridad y nivel de confianza.</dd>
+                        </div>
+                        <div>
+                            <dt>Proyecciones</dt>
+                            <dd>Compara seguir como hoy con aplicar un plan de acciones.</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </section>
 
-        <section class="product-section" id="secundaria">
+        <section class="product-section" id="conectividad">
             <div class="container product-split" data-aos="fade-up">
                 <div>
-                    <h2 class="product-h2">Recuperación secundaria optimizada</h2>
-                    <p class="product-intro">Parte del modelo estático del operador: calcula saturaciones iniciales y petróleo original in situ por reservorio, aloca la producción primaria y ajusta la historia de bruta y neta.</p>
-                    <p class="product-intro">Sobre eso integra producción, inyección, presiones y perfiles, y analiza cada capa y cada malla. Detecta canalizaciones, saltos de relación agua-petróleo y zonas barridas, y calcula la conectividad entre cada inyector y los productores que lo rodean.</p>
-                    <p class="product-intro">El resultado es un plan de acciones que redistribuye la inyección por pozo, capa o malla, identifica pozos sumidero, ubica el potencial remanente y propone los perfiles, ensayos o intervenciones que reducen la incertidumbre.</p>
+                    <h2 class="product-h2">Qué inyector empuja a qué productor</h2>
+                    <p class="product-intro">Reservoir IQ ajusta la historia de producción e inyección y estima la conectividad entre cada inyector y los productores que lo rodean, capa por capa y período por período.</p>
+                    <p class="product-intro">El balance entre lo inyectado y lo producido muestra dónde falta soporte y dónde se inyecta de más.</p>
                 </div>
                 <figure class="product-figure">
                     <div class="product-shot">
@@ -124,30 +134,78 @@
             </div>
         </section>
 
+        <section class="product-section" id="plan">
+            <div class="container">
+                <h2 class="product-h2" data-aos="fade-up">Un plan que el ingeniero revisa, no una caja negra</h2>
+                <p class="product-intro" data-aos="fade-up">Cada recomendación dice sobre qué pozo y qué capa actuar, con qué prioridad y con qué evidencia. El ingeniero la acepta para evaluación, pide más información o la descarta, y deja su comentario.</p>
+                <div data-aos="fade-up">
+                    <dl class="product-detect-list">
+                        <div>
+                            <dt>Inyección</dt>
+                            <dd>Aumentar, reducir o reactivar la inyección, habilitar una capa o rotar el patrón.</dd>
+                        </div>
+                        <div>
+                            <dt>Conversiones</dt>
+                            <dd>Productores que conviene evaluar como inyectores.</dd>
+                        </div>
+                        <div>
+                            <dt>Producción</dt>
+                            <dd>Reactivar pozos, estimular, o abrir capas que ya tienen soporte de inyección.</dd>
+                        </div>
+                        <div>
+                            <dt>Conformidad</dt>
+                            <dd>Capas donde el agua se canaliza y conviene evaluar geles.</dd>
+                        </div>
+                        <div>
+                            <dt>Datos que faltan</dt>
+                            <dd>Dónde un perfil, un ensayo o una medición reduce la incertidumbre antes de intervenir.</dd>
+                        </div>
+                        <div>
+                            <dt>Discordancias</dt>
+                            <dd>Dónde dos modelos no coinciden y hace falta mirar antes de decidir.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="proyecciones">
+            <div class="container product-split" data-aos="fade-up">
+                <div>
+                    <h2 class="product-h2">Probar el plan antes de ir al campo</h2>
+                    <p class="product-intro">Reservoir IQ proyecta el petróleo, el agua y la inyección del bloque si todo sigue como hoy, y lo compara con un escenario que aplica las acciones elegidas en las fechas elegidas.</p>
+                    <p class="product-intro">Vex, el asistente de ingeniería, responde preguntas sobre la corrida, explica cómo se calculó cada resultado y prepara borradores de planes de inyección para simular. No modifica los cálculos.</p>
+                </div>
+                <figure class="product-figure">
+                    <div class="product-shot">
+                        <img src="assets/reservoir/forecast-es.svg" width="960" height="600" alt="Historia de petróleo de un bloque con el ajuste del modelo y dos proyecciones: continuidad operativa y un escenario con acciones, que queda por encima" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Historia, ajuste del modelo y dos futuros posibles para el mismo bloque. <span class="product-caption-note">Datos ilustrativos: la diferencia entre curvas no es un resultado esperado.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
         <section class="product-section" id="fall-off">
             <div class="container product-split" data-aos="fade-up">
                 <div>
                     <h2 class="product-h2">Ensayos de fall-off, interpretados solos</h2>
-                    <p class="product-intro">Un fall-off se interpreta pozo por pozo en un software de análisis transitorio. Con decenas de inyectores, los ensayos se acumulan más rápido de lo que el equipo llega a mirarlos.</p>
-                    <p class="product-intro">Reservoir IQ lee el archivo crudo del sensor y hace el recorrido del ingeniero: limpia la serie y detecta el inicio del fall-off, busca el flujo radial en el semilog y lo valida con la derivada de Bourdet, e identifica el régimen temprano (lineal, bilineal, almacenamiento o radial).</p>
-                    <p class="product-intro">Calcula p* por Horner y, cuando detecta flujo lineal de fractura, la contrasta con el square root plot. Estima presión promedio, kh, k, skin y radio de investigación, con sensibilidades al caudal, al espesor y al tiempo de inyección.</p>
+                    <p class="product-intro">Con decenas de inyectores, los ensayos se acumulan más rápido de lo que el equipo llega a mirarlos. Reservoir IQ lee el archivo crudo del sensor, busca el flujo radial, lo valida con la derivada de Bourdet y estima presión, kh, skin y radio de investigación.</p>
                     <p class="product-intro">Cada ensayo sale con su reporte y su planilla. El ingeniero revisa la interpretación en lugar de armarla.</p>
                 </div>
                 <figure class="product-figure">
                     <div class="product-shot">
-                        <img src="assets/reservoir/falloff-sqrt-es.svg" width="960" height="600" alt="Square root plot de un fall-off: la presión contra la raíz del tiempo forma una recta en el tramo temprano, extrapolada hasta el intercepto" loading="lazy" decoding="async">
+                        <img src="assets/reservoir/falloff-loglog-es.svg" width="960" height="600" alt="Gráfico log-log de un ensayo de fall-off: diferencia de presión y derivada de Bourdet, con la ventana de flujo radial marcada" loading="lazy" decoding="async">
                     </div>
-                    <figcaption>Square root plot: el tramo lineal temprano indica flujo de fractura y da una segunda estimación de presión.</figcaption>
+                    <figcaption>La derivada de Bourdet se estabiliza y confirma la ventana de flujo radial. <span class="product-caption-note">Ensayo ilustrativo, con datos sintéticos.</span></figcaption>
                 </figure>
             </div>
         </section>
 
         <section class="product-section" id="behind-pipe">
             <div class="container" data-aos="fade-up">
-                <h2 class="product-h2">Oportunidades behind pipe, en una fracción del tiempo</h2>
-                <p class="product-intro">En un campo maduro quedan capas con hidrocarburo que nunca se produjeron: capas con gas que se aislaron al ensayarlas y no se reabrieron, o capas que nunca se punzaron. Encontrarlas exige cruzar décadas de ensayos, intervenciones y perfiles, y con el análisis tradicional lleva mucho tiempo.</p>
-                <p class="product-intro">Reservoir IQ unifica las bases históricas del operador y reconstruye qué pasó con cada capa. Cruza las presiones RFT de los pozos vecinos para saber si la capa está drenada, y modelos entrenados con los ensayos y los perfiles para reconocer la firma del hidrocarburo.</p>
-                <p class="product-intro">Ajusta por la inyección de secundaria en la misma capa y por las capas abiertas encima, y devuelve una lista de capas candidatas priorizadas para que el equipo las revise.</p>
+                <h2 class="product-h2">Oportunidades behind pipe</h2>
+                <p class="product-intro">En un campo maduro quedan capas con hidrocarburo que nunca se produjeron. Encontrarlas exige cruzar décadas de ensayos, intervenciones y perfiles.</p>
+                <p class="product-intro">Reservoir IQ unifica esas bases históricas, reconstruye qué pasó con cada capa, revisa con las presiones de los pozos vecinos si está drenada y devuelve una lista priorizada de candidatas para que el equipo las revise.</p>
             </div>
         </section>
 
@@ -161,7 +219,7 @@
         <section class="product-section product-cta">
             <div class="container product-narrow" data-aos="fade-up">
                 <h2 class="product-h2">Conozcámonos</h2>
-                <p class="product-intro">En una reunión te mostramos cómo se ve sobre un bloque de tu campo: las conectividades de la secundaria, un fall-off interpretado y la lista de capas candidatas.</p>
+                <p class="product-intro">En una reunión te mostramos el recorrido completo, de la base de datos al plan de acción, y qué datos harían falta para verlo sobre un bloque de tu campo.</p>
                 <a href="index.html#contacto" class="btn btn-primary">Solicitar demo <span aria-hidden="true">→</span></a>
             </div>
         </section>
