@@ -446,7 +446,6 @@
                         <figcaption>Un cubrecorreas abierto, marcado sobre la imagen RGB.</figcaption>
                     </figure>
                 </div>
-                <p class="product-note">Las capturas son de la plataforma en operación, con los nombres del cliente y del yacimiento ocultos.</p>
             </div>
         </section>
 
@@ -468,19 +467,53 @@
 
         <section class="product-section" id="planificacion">
             <div class="container">
-                <h2 class="product-h2" data-aos="fade-up">Antes de instalar: rutas y cobertura</h2>
+                <h2 class="product-h2" data-aos="fade-up">Antes del primer vuelo: cobertura, prioridades y rutas</h2>
+                <p class="product-intro" data-aos="fade-up">Cada plan de vuelo se diseña para el yacimiento del cliente, con un optimizador de rutas propio que decide qué se vuela y cada cuánto según la importancia de cada activo.</p>
+                <ol class="product-steps plan-steps" data-aos="fade-up">
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">01</span>
+                        <h3>Cobertura</h3>
+                        <p>Con el relieve real y la ubicación de los activos simulamos el alcance de cada dock y el enlace de radio con el dron, para ubicarlo donde alcanza más activos con señal estable y ver si hace falta una antena repetidora.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">02</span>
+                        <h3>Prioridades</h3>
+                        <p>Con el cliente clasificamos los activos por importancia, por ejemplo pozos A, B y C, y acordamos qué hallazgos busca en cada uno y con qué criticidad.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">03</span>
+                        <h3>Reconocimiento</h3>
+                        <p>Con el dock instalado, un primer vuelo toma una foto cenital de cada activo para confirmar su coordenada y, cuando corresponde, su orientación (azimut). Con esos datos el software arma las rutas optimizadas con sus waypoints, en lugar de dibujarlas a mano.</p>
+                    </li>
+                    <li class="product-step">
+                        <span class="product-step-number" aria-hidden="true">04</span>
+                        <h3>Rutas y frecuencias</h3>
+                        <p>El optimizador ordena los puntos para que cada vuelo entre en su ventana y vuelve más seguido a los activos más importantes. Las rutas se ajustan durante la operación.</p>
+                    </li>
+                </ol>
+                <p class="product-intro plan-routes-lead" data-aos="fade-up">Cada dock combina dos tipos de ruta:</p>
+                <dl class="product-detect-list" data-aos="fade-up">
+                    <div>
+                        <dt>Ruta crítica</dt>
+                        <dd>Solo los activos prioritarios y los hallazgos críticos, como un derrame o una intrusión. Tiene menos puntos y es la que se vuela con más frecuencia.</dd>
+                    </div>
+                    <div>
+                        <dt>Ruta completa</dt>
+                        <dd>Todos los activos al alcance del dock y todos los hallazgos, también los menos urgentes. Se vuela con menos frecuencia.</dd>
+                    </div>
+                </dl>
                 <div class="product-gallery" data-aos="fade-up">
                     <figure class="product-figure">
                         <div class="product-shot">
-                            <img src="assets/inspections/route-plan-960.webp" srcset="assets/inspections/route-plan-640.webp 640w, assets/inspections/route-plan-960.webp 960w, assets/inspections/route-plan-1280.webp 1280w, assets/inspections/route-plan-1776.webp 1776w" sizes="(max-width: 768px) 100vw, 560px" width="1776" height="1526" alt="Mapa de rutas que salen de un dock hacia los pozos" loading="lazy" decoding="async">
+                            <img src="assets/inspections/coverage-map-es-880.webp" srcset="assets/inspections/coverage-map-es-640.webp 640w, assets/inspections/coverage-map-es-880.webp 880w" sizes="(max-width: 768px) 100vw, 560px" width="880" height="1136" alt="Mapa de cobertura de señal del dron sobre el relieve, con el dock y una antena repetidora: zonas aseguradas, probables y sin enlace" loading="lazy" decoding="async">
                         </div>
-                        <figcaption><strong>Optimización de rutas.</strong> Armamos las rutas con un motor propio a partir del listado de pozos: más visitas a los pozos más críticos, ciclos de día y de noche por separado, y cada ruta dentro de la autonomía del dron. <span class="product-caption-note">Cada línea es una ruta que sale del dock y vuelve.</span></figcaption>
+                        <figcaption><strong>Simulación de alcance.</strong> Con el relieve real simulamos dónde va a tener señal el dron, dónde conviene ubicar el dock y las antenas, y qué activos quedan cubiertos. <span class="product-caption-note">El dock con una antena repetidora.</span></figcaption>
                     </figure>
                     <figure class="product-figure">
                         <div class="product-shot">
-                            <img src="assets/inspections/coverage-sim-960.webp" srcset="assets/inspections/coverage-sim-640.webp 640w, assets/inspections/coverage-sim-960.webp 960w, assets/inspections/coverage-sim-1280.webp 1280w, assets/inspections/coverage-sim-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 560px" width="1920" height="1146" alt="Dos mapas de cobertura de señal del dron sobre el relieve" loading="lazy" decoding="async">
+                            <img src="assets/inspections/route-map-es-880.webp" srcset="assets/inspections/route-map-es-640.webp 640w, assets/inspections/route-map-es-880.webp 880w" sizes="(max-width: 768px) 100vw, 560px" width="880" height="1136" alt="Mapa de rutas que salen de un dock hacia los pozos" loading="lazy" decoding="async">
                         </div>
-                        <figcaption><strong>Simulación de alcance.</strong> Con el relieve real simulamos dónde va a tener señal el dron, dónde conviene ubicar el dock y las antenas, y qué pozos quedan cubiertos. <span class="product-caption-note">Izquierda: el dock solo. Derecha: con una antena repetidora.</span></figcaption>
+                        <figcaption><strong>Simulación de rutas óptimas.</strong> Armamos las rutas con un motor propio a partir del listado de activos: más visitas a los más críticos, ciclos de día y de noche por separado, y cada ruta dentro de la autonomía del dron.</figcaption>
                     </figure>
                 </div>
             </div>
