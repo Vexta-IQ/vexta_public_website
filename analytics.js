@@ -86,6 +86,13 @@
         document.head.appendChild(s);
     }
 
+    // Netlify serves every page with and without .html. GA4 would list them as two
+    // pages, so both report the address without it, the one in the canonical link.
+    function pageLocation() {
+        var path = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+        return location.origin + path + location.search + location.hash;
+    }
+
     var loaded = false;
     function loadTags() {
         if (loaded || consent() !== 'granted' || !(onProduction || debug)) return;
@@ -93,7 +100,7 @@
 
         if (CONFIG.ga4) {
             gtag('js', new Date());
-            var config = { site_language: language };
+            var config = { site_language: language, page_location: pageLocation() };
             if (internal) config.traffic_type = 'internal';
             if (debug) config.debug_mode = true;
             gtag('config', CONFIG.ga4, config);
@@ -187,7 +194,8 @@
         return 'page';
     }
 
-    var MODULE_PAGE = /(prodeng|operations|inspections|reservoir)-iq\.html/;
+    // .html is optional: Netlify drops it from the links of the published pages.
+    var MODULE_PAGE = /(prodeng|operations|inspections|reservoir|drilling)-iq(?:\.html)?(?:[?#]|$)/;
 
     document.addEventListener('click', function (e) {
         var zoom = e.target.closest('.product-zoom');
